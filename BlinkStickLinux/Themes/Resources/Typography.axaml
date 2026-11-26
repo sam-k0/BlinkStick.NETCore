@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+
+    <!-- ====================================================================
+         Adwaita typography.
+         Font family prefers Adwaita Sans, falls back to Inter (bundled),
+         then the system default. Sizes follow the GNOME HIG hierarchy.
+         ==================================================================== -->
+
+    <FontFamily x:Key="AdwaitaFontFamily">Adwaita Sans, Inter, $Default</FontFamily>
+
+    <!-- Base UI font size (GNOME default is 14pt / ~14px) -->
+    <sys:Double x:Key="FontSizeBody">14</sys:Double>
+    <sys:Double x:Key="FontSizeCaption">12</sys:Double>
+    <sys:Double x:Key="FontSizeCaptionHeading">13</sys:Double>
+    <sys:Double x:Key="FontSizeHeading">15</sys:Double>
+    <sys:Double x:Key="FontSizeTitle4">15</sys:Double>
+    <sys:Double x:Key="FontSizeTitle3">17</sys:Double>
+    <sys:Double x:Key="FontSizeTitle2">20</sys:Double>
+    <sys:Double x:Key="FontSizeTitle1">24</sys:Double>
+    <sys:Double x:Key="FontSizeLargeTitle">30</sys:Double>
+    <sys:Double x:Key="FontSizeHeaderBarTitle">16</sys:Double>
+
+    <!-- Font weights -->
+    <FontWeight x:Key="FontWeightNormal">Normal</FontWeight>
+    <FontWeight x:Key="FontWeightMedium">Medium</FontWeight>
+    <FontWeight x:Key="FontWeightSemiBold">SemiBold</FontWeight>
+    <FontWeight x:Key="FontWeightBold">Bold</FontWeight>
+
+    <!-- Line heights (px) -->
+    <sys:Double x:Key="LineHeightBody">20</sys:Double>
+    <sys:Double x:Key="LineHeightHeading">22</sys:Double>
+    <sys:Double x:Key="LineHeightTitle">28</sys:Double>
+
+</ResourceDictionary>

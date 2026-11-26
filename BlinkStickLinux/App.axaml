@@ -1,29 +1,37 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="BlinkStickLinux.App">
+
+    <!-- Adwaita design system.
+         Application.Resources takes precedence over the Fluent theme's built-in
+         ControlThemes (Application.TryGetResource checks Resources before Styles),
+         so our ControlThemes override the Fluent defaults for the same control type.
+         Order matters: raw colors first, then brushes built from them, then the
+         non-color scales, then the control themes that consume all of the above. -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://BlinkStickLinux/Themes/Resources/Colors.axaml" />
+                <ResourceInclude Source="avares://BlinkStickLinux/Themes/Resources/Brushes.axaml" />
+                <ResourceInclude Source="avares://BlinkStickLinux/Themes/Resources/Typography.axaml" />
+                <ResourceInclude Source="avares://BlinkStickLinux/Themes/Resources/Spacing.axaml" />
+                <ResourceInclude Source="avares://BlinkStickLinux/Themes/Resources/Dimensions.axaml" />
+                <ResourceInclude Source="avares://BlinkStickLinux/Themes/Controls/ButtonStyles.axaml" />
+                <ResourceInclude Source="avares://BlinkStickLinux/Themes/Controls/TextBoxStyles.axaml" />
+                <ResourceInclude Source="avares://BlinkStickLinux/Themes/Controls/CheckBoxStyles.axaml" />
+                <ResourceInclude Source="avares://BlinkStickLinux/Themes/Controls/RadioButtonStyles.axaml" />
+                <ResourceInclude Source="avares://BlinkStickLinux/Themes/Controls/ToggleSwitchStyles.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
     <Application.Styles>
         <FluentTheme />
         <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
 
-        <!-- Lighten the dark-mode window background (Fluent's default is near-black) -->
+        <!-- The window chrome/background follows the Adwaita window surface. -->
         <Style Selector="Window">
-            <Setter Property="Background" Value="#FF454545" />
-        </Style>
-
-        <!-- Center the button text -->
-        <Style Selector="Button">
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-        </Style>
-
-        <!-- Hover: keep the button's color and draw a black outline.
-             The Fluent theme repaints the inner ContentPresenter on hover, so
-             rebind it to the button's own background/foreground. -->
-        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="{Binding $parent[Button].Background}" />
-            <Setter Property="Foreground" Value="{Binding $parent[Button].Foreground}" />
-            <Setter Property="BorderBrush" Value="Black" />
-            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="Background" Value="{DynamicResource WindowBackgroundBrush}" />
         </Style>
     </Application.Styles>
 </Application>

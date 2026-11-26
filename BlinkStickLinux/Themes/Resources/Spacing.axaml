@@ -1,0 +1,28 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+
+    <!-- ====================================================================
+         Adwaita spacing scale (device-independent pixels).
+         ==================================================================== -->
+    <sys:Double x:Key="Space2">2</sys:Double>
+    <sys:Double x:Key="Space4">4</sys:Double>
+    <sys:Double x:Key="Space8">8</sys:Double>
+    <sys:Double x:Key="Space12">12</sys:Double>
+    <sys:Double x:Key="Space16">16</sys:Double>
+    <sys:Double x:Key="Space24">24</sys:Double>
+    <sys:Double x:Key="Space32">32</sys:Double>
+    <sys:Double x:Key="Space48">48</sys:Double>
+
+    <!-- Common compound paddings/margins -->
+    <Thickness x:Key="ContentPadding">24</Thickness>
+    <Thickness x:Key="CardPadding">16</Thickness>
+    <Thickness x:Key="PreferenceRowPadding">16,12</Thickness>
+    <Thickness x:Key="HeaderBarPadding">12,0</Thickness>
+    <Thickness x:Key="ButtonPadding">12,6</Thickness>
+    <Thickness x:Key="InputPadding">10,6</Thickness>
+    <sys:Double x:Key="GroupSpacing">16</sys:Double>
+    <sys:Double x:Key="RowSpacing">12</sys:Double>
+    <sys:Double x:Key="ControlGap">8</sys:Double>
+
+</ResourceDictionary>

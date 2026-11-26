@@ -6,28 +6,71 @@
         Height="760"
         MinWidth="560">
 
-        <Border Padding="24">
-                <StackPanel Spacing="18">
+        <DockPanel>
 
-                        <!-- Live color preview -->
+            <!-- Adwaita header bar -->
+            <Border DockPanel.Dock="Top"
+                    Background="{DynamicResource HeaderBarBackgroundBrush}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                    BorderThickness="0,0,0,1"
+                    Height="{DynamicResource HeaderBarHeight}">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <StackPanel Grid.Column="0"
+                                Orientation="Horizontal"
+                                Spacing="8"
+                                Margin="16,0,0,0"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="BlinkStick"
+                                   FontSize="{DynamicResource FontSizeHeading}"
+                                   FontWeight="{DynamicResource FontWeightSemiBold}"
+                                   Foreground="{DynamicResource HeaderBarForegroundBrush}" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="1"
+                               Text="Control Panel"
+                               FontSize="{DynamicResource FontSizeHeaderBarTitle}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource HeaderBarForegroundBrush}" />
+
+                    <!-- Appearance menu (light / dark / system) -->
+                    <Menu Grid.Column="2"
+                          Margin="0,0,16,0"
+                          VerticalAlignment="Center">
+                        <MenuItem Header="Appearance">
+                            <MenuItem x:Name="themeLightMenuItem" Header="Light" />
+                            <MenuItem x:Name="themeDarkMenuItem" Header="Dark" />
+                            <MenuItem x:Name="themeSystemMenuItem" Header="System" />
+                        </MenuItem>
+                    </Menu>
+                </Grid>
+            </Border>
+
+            <!-- Content -->
+            <ScrollViewer>
+                <Border Background="{DynamicResource ViewBackgroundBrush}">
+                    <StackPanel Margin="{DynamicResource ContentPadding}"
+                                Spacing="{DynamicResource GroupSpacing}">
+
+                        <!-- Live color preview card -->
                         <Border x:Name="previewSwatch"
-                                CornerRadius="14"
-                                Padding="20,18,20,18"
-                                MinHeight="96"
-                                Background="#FF000000"
-                                BorderBrush="#FFDDDDDD"
-                                BorderThickness="1">
-                                <StackPanel Spacing="4"
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center">
-                                        <TextBlock x:Name="previewHex"
-                                                   FontSize="26"
-                                                   FontWeight="Bold"
-                                                   HorizontalAlignment="Center" />
-                                        <TextBlock x:Name="previewRgb"
-                                                   FontSize="14"
-                                                   HorizontalAlignment="Center" />
-                                </StackPanel>
+                                Background="{DynamicResource CardBackgroundBrush}"
+                                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource CardCornerRadius}"
+                                Padding="{DynamicResource CardPadding}"
+                                MinHeight="120">
+                            <StackPanel Spacing="6"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
+                                <TextBlock x:Name="previewHex"
+                                           FontSize="{DynamicResource FontSizeLargeTitle}"
+                                           FontWeight="{DynamicResource FontWeightBold}"
+                                           HorizontalAlignment="Center" />
+                                <TextBlock x:Name="previewRgb"
+                                           FontSize="{DynamicResource FontSizeBody}"
+                                           HorizontalAlignment="Center" />
+                            </StackPanel>
                         </Border>
 
                         <!-- Color picker -->
@@ -36,10 +79,11 @@
                                      Height="44"
                                      HorizontalAlignment="Center" />
 
-                        <!-- Apply current color -->
+                        <!-- Apply current color. Background/foreground are painted
+                             with the current color in code (UpdatePreview). -->
                         <Button x:Name="setColorButton"
                                 Content="Set Color"
-                                Width="220"
+                                Width="240"
                                 Height="44"
                                 FontSize="16"
                                 FontWeight="SemiBold"
@@ -47,9 +91,9 @@
 
                         <!-- Presets: Tag carries the RGB values, applied on click -->
                         <TextBlock Text="Presets"
-                                   FontSize="14"
-                                   FontWeight="SemiBold"
-                                   Margin="2,12,0,0" />
+                                   FontSize="{DynamicResource FontSizeHeading}"
+                                   FontWeight="{DynamicResource FontWeightSemiBold}"
+                                   Margin="2,8,0,0" />
 
                         <WrapPanel Orientation="Horizontal">
                                 <Button Content="Red"
@@ -121,27 +165,37 @@
                         <!-- Save config -->
                         <Button x:Name="saveConfigButton"
                                 Content="Save Config"
-                                Width="220"
+                                Width="240"
                                 Height="40"
                                 HorizontalAlignment="Center" />
 
                         <!-- Status line for save results -->
                         <TextBlock x:Name="statusText"
-                                   FontSize="14"
+                                   FontSize="{DynamicResource FontSizeBody}"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
                                    HorizontalAlignment="Center"
                                    TextWrapping="Wrap" />
 
-                        <!-- Turn off on exit -->
-                        <StackPanel Orientation="Horizontal"
-                                    HorizontalAlignment="Center"
-                                    Spacing="12"
-                                    Margin="0,18,0,0">
+                        <!-- Preferences -->
+                        <Border Background="{DynamicResource CardBackgroundBrush}"
+                                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource CardCornerRadius}"
+                                Padding="{DynamicResource CardPadding}">
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Center"
+                                        Spacing="12">
                                 <TextBlock Text="Turn off on exit"
-                                           FontSize="14"
+                                           FontSize="{DynamicResource FontSizeBody}"
                                            VerticalAlignment="Center" />
-                                <ToggleSwitch x:Name="turnOffSwitch" />
-                        </StackPanel>
+                                <ToggleSwitch x:Name="turnOffSwitch"
+                                             VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
 
-                </StackPanel>
-        </Border>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+
+        </DockPanel>
 </Window>

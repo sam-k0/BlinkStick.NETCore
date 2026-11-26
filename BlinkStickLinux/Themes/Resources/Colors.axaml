@@ -1,0 +1,258 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ====================================================================
+         Adwaita semantic color system — raw Color values.
+         Brushes are built from these in Brushes.axaml.
+         Light and Dark values follow the Libadwaita CSS variable reference.
+         ==================================================================== -->
+
+    <!-- Surfaces -->
+    <Color x:Key="WindowBackgroundLight">#FAFAFB</Color>
+    <Color x:Key="WindowBackgroundDark">#222226</Color>
+    <Color x:Key="ViewBackgroundLight">#FFFFFF</Color>
+    <Color x:Key="ViewBackgroundDark">#1D1D20</Color>
+    <Color x:Key="HeaderBarBackgroundLight">#FFFFFF</Color>
+    <Color x:Key="HeaderBarBackgroundDark">#2E2E32</Color>
+    <Color x:Key="SidebarBackgroundLight">#EBEBED</Color>
+    <Color x:Key="SidebarBackgroundDark">#2E2E32</Color>
+    <Color x:Key="SidebarBackdropLight">#F2F2F4</Color>
+    <Color x:Key="SidebarBackdropDark">#28282C</Color>
+    <Color x:Key="CardBackgroundLight">#FAFAFB</Color>
+    <Color x:Key="CardBackgroundDark">#28282C</Color>
+
+    <!-- Text -->
+    <Color x:Key="WindowForegroundLight">#1E1E1E</Color>
+    <Color x:Key="WindowForegroundDark">#EDEDED</Color>
+    <Color x:Key="ViewForegroundLight">#1E1E1E</Color>
+    <Color x:Key="ViewForegroundDark">#EDEDED</Color>
+    <Color x:Key="HeaderBarForegroundLight">#1E1E1E</Color>
+    <Color x:Key="HeaderBarForegroundDark">#EDEDED</Color>
+    <Color x:Key="SidebarForegroundLight">#1E1E1E</Color>
+    <Color x:Key="SidebarForegroundDark">#EDEDED</Color>
+    <Color x:Key="CardForegroundLight">#1E1E1E</Color>
+    <Color x:Key="CardForegroundDark">#EDEDED</Color>
+    <Color x:Key="SecondaryTextLight">#5E5E5E</Color>
+    <Color x:Key="SecondaryTextDark">#BDBDBD</Color>
+    <Color x:Key="DisabledTextLight">#A0A0A0</Color>
+    <Color x:Key="DisabledTextDark">#787878</Color>
+    <Color x:Key="PlaceholderTextLight">#808080</Color>
+    <Color x:Key="PlaceholderTextDark">#909090</Color>
+
+    <!-- Accent -->
+    <Color x:Key="AccentColorLight">#3584E4</Color>
+    <Color x:Key="AccentColorDark">#62A0EA</Color>
+    <Color x:Key="AccentBackgroundLight">#3584E4</Color>
+    <Color x:Key="AccentBackgroundDark">#3584E4</Color>
+    <Color x:Key="AccentForegroundLight">#FFFFFF</Color>
+    <Color x:Key="AccentForegroundDark">#FFFFFF</Color>
+
+    <!-- Borders -->
+    <Color x:Key="BorderLight">#D4D4D8</Color>
+    <Color x:Key="BorderDark">#48484E</Color>
+    <Color x:Key="BorderSubtleLight">#E0E0E3</Color>
+    <Color x:Key="BorderSubtleDark">#3E3E44</Color>
+
+    <!-- Status -->
+    <Color x:Key="SuccessColorLight">#26A269</Color>
+    <Color x:Key="SuccessColorDark">#2EBD80</Color>
+    <Color x:Key="WarningColorLight">#E5A50A</Color>
+    <Color x:Key="WarningColorDark">#F5C211</Color>
+    <Color x:Key="ErrorColorLight">#E01B24</Color>
+    <Color x:Key="ErrorColorDark">#C01C28</Color>
+
+    <!-- Focus ring -->
+    <Color x:Key="FocusRingLight">#3584E4</Color>
+    <Color x:Key="FocusRingDark">#62A0EA</Color>
+
+    <!-- ====================================================================
+         Button state colors
+         ==================================================================== -->
+    <!-- Neutral button -->
+    <Color x:Key="NeutralButtonBackgroundLight">#FBFBFC</Color>
+    <Color x:Key="NeutralButtonBackgroundDark">#38383D</Color>
+    <Color x:Key="NeutralButtonForegroundLight">#1E1E1E</Color>
+    <Color x:Key="NeutralButtonForegroundDark">#EDEDED</Color>
+    <Color x:Key="NeutralButtonHoverLight">#F0F0F3</Color>
+    <Color x:Key="NeutralButtonHoverDark">#44444A</Color>
+    <Color x:Key="NeutralButtonPressedLight">#E8E8EB</Color>
+    <Color x:Key="NeutralButtonPressedDark">#505057</Color>
+    <Color x:Key="NeutralButtonBorderLight">#C0C0C4</Color>
+    <Color x:Key="NeutralButtonBorderDark">#58585E</Color>
+
+    <!-- Accent (suggested) button -->
+    <Color x:Key="AccentButtonBackgroundLight">#3584E4</Color>
+    <Color x:Key="AccentButtonBackgroundDark">#3584E4</Color>
+    <Color x:Key="AccentButtonForegroundLight">#FFFFFF</Color>
+    <Color x:Key="AccentButtonForegroundDark">#FFFFFF</Color>
+    <Color x:Key="AccentButtonHoverLight">#4A91E8</Color>
+    <Color x:Key="AccentButtonHoverDark">#4A91E8</Color>
+    <Color x:Key="AccentButtonPressedLight">#2C6FC2</Color>
+    <Color x:Key="AccentButtonPressedDark">#2C6FC2</Color>
+    <Color x:Key="AccentButtonBorderLight">#2C6FC2</Color>
+    <Color x:Key="AccentButtonBorderDark">#4A91E8</Color>
+
+    <!-- Destructive button -->
+    <Color x:Key="DestructiveButtonBackgroundLight">#E01B24</Color>
+    <Color x:Key="DestructiveButtonBackgroundDark">#C01C28</Color>
+    <Color x:Key="DestructiveButtonForegroundLight">#FFFFFF</Color>
+    <Color x:Key="DestructiveButtonForegroundDark">#FFFFFF</Color>
+    <Color x:Key="DestructiveButtonHoverLight">#C81921</Color>
+    <Color x:Key="DestructiveButtonHoverDark">#A81822</Color>
+    <Color x:Key="DestructiveButtonPressedLight">#A8141C</Color>
+    <Color x:Key="DestructiveButtonPressedDark">#90141C</Color>
+    <Color x:Key="DestructiveButtonBorderLight">#A8141C</Color>
+    <Color x:Key="DestructiveButtonBorderDark">#90141C</Color>
+
+    <!-- Flat button (header bar / toolbar) -->
+    <Color x:Key="FlatButtonBackgroundLight">Transparent</Color>
+    <Color x:Key="FlatButtonBackgroundDark">Transparent</Color>
+    <Color x:Key="FlatButtonForegroundLight">#1E1E1E</Color>
+    <Color x:Key="FlatButtonForegroundDark">#EDEDED</Color>
+    <Color x:Key="FlatButtonHoverLight">#E0E0E3</Color>
+    <Color x:Key="FlatButtonHoverDark">#44444A</Color>
+    <Color x:Key="FlatButtonPressedLight">#D0D0D4</Color>
+    <Color x:Key="FlatButtonPressedDark">#505057</Color>
+    <Color x:Key="FlatButtonBorderLight">Transparent</Color>
+    <Color x:Key="FlatButtonBorderDark">Transparent</Color>
+
+    <!-- ====================================================================
+         Interactive state colors (checkboxes, sliders, scrollbars, etc.)
+         ==================================================================== -->
+    <Color x:Key="ControlBackgroundLight">#FFFFFF</Color>
+    <Color x:Key="ControlBackgroundDark">#28282C</Color>
+    <Color x:Key="ControlBorderLight">#B0B0B4</Color>
+    <Color x:Key="ControlBorderDark">#58585E</Color>
+    <Color x:Key="ControlHoverLight">#F0F0F3</Color>
+    <Color x:Key="ControlHoverDark">#38383D</Color>
+    <Color x:Key="ControlPressedLight">#E8E8EB</Color>
+    <Color x:Key="ControlPressedDark">#44444A</Color>
+    <Color x:Key="SelectionBackgroundLight">#D6E4F7</Color>
+    <Color x:Key="SelectionBackgroundDark">#2C4A6E</Color>
+    <Color x:Key="SelectionHoverLight">#C4D9F0</Color>
+    <Color x:Key="SelectionHoverDark">#34557A</Color>
+
+    <!-- Scrollbar -->
+    <Color x:Key="ScrollbarTrackLight">Transparent</Color>
+    <Color x:Key="ScrollbarTrackDark">Transparent</Color>
+    <Color x:Key="ScrollbarThumbLight">#B0B0B4</Color>
+    <Color x:Key="ScrollbarThumbDark">#58585E</Color>
+    <Color x:Key="ScrollbarThumbHoverLight">#909094</Color>
+    <Color x:Key="ScrollbarThumbHoverDark">#707078</Color>
+
+    <!-- Menu / popup -->
+    <Color x:Key="MenuBackgroundLight">#FFFFFF</Color>
+    <Color x:Key="MenuBackgroundDark">#2E2E32</Color>
+    <Color x:Key="MenuForegroundLight">#1E1E1E</Color>
+    <Color x:Key="MenuForegroundDark">#EDEDED</Color>
+    <Color x:Key="MenuBorderLight">#D4D4D8</Color>
+    <Color x:Key="MenuBorderDark">#48484E</Color>
+    <Color x:Key="MenuItemHoverLight">#EBEBED</Color>
+    <Color x:Key="MenuItemHoverDark">#38383D</Color>
+    <Color x:Key="MenuItemSelectedLight">#3584E4</Color>
+    <Color x:Key="MenuItemSelectedDark">#3584E4</Color>
+
+    <!-- ====================================================================
+         GNOME palette (5 shades each) — optional reusable resources
+         ==================================================================== -->
+    <!-- Blue -->
+    <Color x:Key="Blue100Light">#99C1F1</Color>
+    <Color x:Key="Blue300Light">#62A0EA</Color>
+    <Color x:Key="Blue500Light">#3584E4</Color>
+    <Color x:Key="Blue700Light">#205995</Color>
+    <Color x:Key="Blue900Light">#0E325C</Color>
+    <Color x:Key="Blue100Dark">#99C1F1</Color>
+    <Color x:Key="Blue300Dark">#62A0EA</Color>
+    <Color x:Key="Blue500Dark">#3584E4</Color>
+    <Color x:Key="Blue700Dark">#205995</Color>
+    <Color x:Key="Blue900Dark">#0E325C</Color>
+    <!-- Green -->
+    <Color x:Key="Green100Light">#83E8B1</Color>
+    <Color x:Key="Green300Light">#53D769</Color>
+    <Color x:Key="Green500Light">#26A269</Color>
+    <Color x:Key="Green700Light">#1E6E4C</Color>
+    <Color x:Key="Green900Light">#0E4230</Color>
+    <Color x:Key="Green100Dark">#83E8B1</Color>
+    <Color x:Key="Green300Dark">#53D769</Color>
+    <Color x:Key="Green500Dark">#2EBD80</Color>
+    <Color x:Key="Green700Dark">#1E6E4C</Color>
+    <Color x:Key="Green900Dark">#0E4230</Color>
+    <!-- Yellow -->
+    <Color x:Key="Yellow100Light">#FFE49A</Color>
+    <Color x:Key="Yellow300Light">#F5C211</Color>
+    <Color x:Key="Yellow500Light">#E5A50A</Color>
+    <Color x:Key="Yellow700Light">#9C6F00</Color>
+    <Color x:Key="Yellow900Light">#634300</Color>
+    <Color x:Key="Yellow100Dark">#FFE49A</Color>
+    <Color x:Key="Yellow300Dark">#F5C211</Color>
+    <Color x:Key="Yellow500Dark">#E5A50A</Color>
+    <Color x:Key="Yellow700Dark">#9C6F00</Color>
+    <Color x:Key="Yellow900Dark">#634300</Color>
+    <!-- Orange -->
+    <Color x:Key="Orange100Light">#FFC078</Color>
+    <Color x:Key="Orange300Light">#FF8C1A</Color>
+    <Color x:Key="Orange500Light">#E66100</Color>
+    <Color x:Key="Orange700Light">#994400</Color>
+    <Color x:Key="Orange900Light">#632B00</Color>
+    <Color x:Key="Orange100Dark">#FFC078</Color>
+    <Color x:Key="Orange300Dark">#FF8C1A</Color>
+    <Color x:Key="Orange500Dark">#E66100</Color>
+    <Color x:Key="Orange700Dark">#994400</Color>
+    <Color x:Key="Orange900Dark">#632B00</Color>
+    <!-- Red -->
+    <Color x:Key="Red100Light">#FF7E68</Color>
+    <Color x:Key="Red300Light">#E0483E</Color>
+    <Color x:Key="Red500Light">#E01B24</Color>
+    <Color x:Key="Red700Light">#991016</Color>
+    <Color x:Key="Red900Light">#63070B</Color>
+    <Color x:Key="Red100Dark">#FF7E68</Color>
+    <Color x:Key="Red300Dark">#E0483E</Color>
+    <Color x:Key="Red500Dark">#C01C28</Color>
+    <Color x:Key="Red700Dark">#991016</Color>
+    <Color x:Key="Red900Dark">#63070B</Color>
+    <!-- Purple -->
+    <Color x:Key="Purple100Light">#D483E8</Color>
+    <Color x:Key="Purple300Light">#C066E0</Color>
+    <Color x:Key="Purple500Light">#9141AC</Color>
+    <Color x:Key="Purple700Light">#622B6E</Color>
+    <Color x:Key="Purple900Light">#331839</Color>
+    <Color x:Key="Purple100Dark">#D483E8</Color>
+    <Color x:Key="Purple300Dark">#C066E0</Color>
+    <Color x:Key="Purple500Dark">#9141AC</Color>
+    <Color x:Key="Purple700Dark">#622B6E</Color>
+    <Color x:Key="Purple900Dark">#331839</Color>
+    <!-- Brown -->
+    <Color x:Key="Brown100Light">#D9A373</Color>
+    <Color x:Key="Brown300Light">#C48A5A</Color>
+    <Color x:Key="Brown500Light">#A06740</Color>
+    <Color x:Key="Brown700Light">#70462B</Color>
+    <Color x:Key="Brown900Light">#402B1C</Color>
+    <Color x:Key="Brown100Dark">#D9A373</Color>
+    <Color x:Key="Brown300Dark">#C48A5A</Color>
+    <Color x:Key="Brown500Dark">#A06740</Color>
+    <Color x:Key="Brown700Dark">#70462B</Color>
+    <Color x:Key="Brown900Dark">#402B1C</Color>
+    <!-- Light (neutral) -->
+    <Color x:Key="Light100Light">#FAFAFB</Color>
+    <Color x:Key="Light300Light">#EBEBED</Color>
+    <Color x:Key="Light500Light">#D4D4D8</Color>
+    <Color x:Key="Light700Light">#A0A0A4</Color>
+    <Color x:Key="Light900Light">#6E6E72</Color>
+    <Color x:Key="Light100Dark">#FAFAFB</Color>
+    <Color x:Key="Light300Dark">#EBEBED</Color>
+    <Color x:Key="Light500Dark">#D4D4D8</Color>
+    <Color x:Key="Light700Dark">#A0A0A4</Color>
+    <Color x:Key="Light900Dark">#6E6E72</Color>
+    <!-- Dark (neutral) -->
+    <Color x:Key="Dark100Light">#525252</Color>
+    <Color x:Key="Dark300Light">#3A3A3C</Color>
+    <Color x:Key="Dark500Light">#262628</Color>
+    <Color x:Key="Dark700Light">#1A1A1C</Color>
+    <Color x:Key="Dark900Light">#101012</Color>
+    <Color x:Key="Dark100Dark">#525252</Color>
+    <Color x:Key="Dark300Dark">#3A3A3C</Color>
+    <Color x:Key="Dark500Dark">#262628</Color>
+    <Color x:Key="Dark700Dark">#1A1A1C</Color>
+    <Color x:Key="Dark900Dark">#101012</Color>
+
+</ResourceDictionary>

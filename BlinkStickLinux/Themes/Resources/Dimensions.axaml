@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+
+    <!-- ====================================================================
+         Adwaita control dimensions and corner radii.
+         Radii are deliberately varied per control/context, not universal.
+         ==================================================================== -->
+
+    <!-- Corner radii -->
+    <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+    <CornerRadius x:Key="ButtonCornerRadius">6</CornerRadius>
+    <CornerRadius x:Key="InputCornerRadius">6</CornerRadius>
+    <CornerRadius x:Key="CardCornerRadius">12</CornerRadius>
+    <CornerRadius x:Key="DialogCornerRadius">12</CornerRadius>
+    <CornerRadius x:Key="ContainerCornerRadius">12</CornerRadius>
+    <CornerRadius x:Key="CircularCornerRadius">20</CornerRadius>
+    <CornerRadius x:Key="PillCornerRadius">100</CornerRadius>
+
+    <!-- Control sizes -->
+    <sys:Double x:Key="ControlHeight">32</sys:Double>
+    <sys:Double x:Key="ButtonHeight">34</sys:Double>
+    <sys:Double x:Key="InputHeight">34</sys:Double>
+    <sys:Double x:Key="ToggleSwitchWidth">48</sys:Double>
+    <sys:Double x:Key="ToggleSwitchHeight">26</sys:Double>
+    <sys:Double x:Key="CheckBoxSize">20</sys:Double>
+    <sys:Double x:Key="RadioButtonSize">20</sys:Double>
+    <sys:Double x:Key="SliderTrackHeight">6</sys:Double>
+    <sys:Double x:Key="SliderThumbSize">18</sys:Double>
+    <sys:Double x:Key="ScrollBarThickness">10</sys:Double>
+    <sys:Double x:Key="ProgressBarHeight">6</sys:Double>
+    <sys:Double x:Key="HeaderBarHeight">46</sys:Double>
+    <sys:Double x:Key="SidebarMinWidth">200</sys:Double>
+
+    <!-- Border thicknesses (Thickness, not Double, because they bind to BorderThickness) -->
+    <Thickness x:Key="ControlBorderThickness">1</Thickness>
+    <Thickness x:Key="FocusRingThickness">2</Thickness>
+
+</ResourceDictionary>

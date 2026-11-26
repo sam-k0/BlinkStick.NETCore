@@ -1,0 +1,281 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+
+    <!-- ====================================================================
+         Adwaita semantic brushes.
+         These are the resources views and control templates bind to.
+         Use {DynamicResource} for any that must react to theme switching.
+         ==================================================================== -->
+
+    <ResourceDictionary.ThemeDictionaries>
+
+        <!-- ==================== LIGHT ==================== -->
+        <ResourceDictionary x:Key="Light">
+            <!-- Surfaces -->
+            <SolidColorBrush x:Key="WindowBackgroundBrush" Color="{StaticResource WindowBackgroundLight}" />
+            <SolidColorBrush x:Key="ViewBackgroundBrush" Color="{StaticResource ViewBackgroundLight}" />
+            <SolidColorBrush x:Key="HeaderBarBackgroundBrush" Color="{StaticResource HeaderBarBackgroundLight}" />
+            <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="{StaticResource SidebarBackgroundLight}" />
+            <SolidColorBrush x:Key="SidebarBackdropBrush" Color="{StaticResource SidebarBackdropLight}" />
+            <SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackgroundLight}" />
+
+            <!-- Text -->
+            <SolidColorBrush x:Key="WindowForegroundBrush" Color="{StaticResource WindowForegroundLight}" />
+            <SolidColorBrush x:Key="ViewForegroundBrush" Color="{StaticResource ViewForegroundLight}" />
+            <SolidColorBrush x:Key="HeaderBarForegroundBrush" Color="{StaticResource HeaderBarForegroundLight}" />
+            <SolidColorBrush x:Key="SidebarForegroundBrush" Color="{StaticResource SidebarForegroundLight}" />
+            <SolidColorBrush x:Key="CardForegroundBrush" Color="{StaticResource CardForegroundLight}" />
+            <SolidColorBrush x:Key="SecondaryTextBrush" Color="{StaticResource SecondaryTextLight}" />
+            <SolidColorBrush x:Key="DisabledTextBrush" Color="{StaticResource DisabledTextLight}" />
+            <SolidColorBrush x:Key="PlaceholderTextBrush" Color="{StaticResource PlaceholderTextLight}" />
+
+            <!-- Accent -->
+            <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColorLight}" />
+            <SolidColorBrush x:Key="AccentBackgroundBrush" Color="{StaticResource AccentBackgroundLight}" />
+            <SolidColorBrush x:Key="AccentForegroundBrush" Color="{StaticResource AccentForegroundLight}" />
+
+            <!-- Borders -->
+            <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderLight}" />
+            <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleLight}" />
+
+            <!-- Status -->
+            <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColorLight}" />
+            <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColorLight}" />
+            <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColorLight}" />
+
+            <!-- Focus ring -->
+            <SolidColorBrush x:Key="FocusRingBrush" Color="{StaticResource FocusRingLight}" />
+
+            <!-- Neutral button -->
+            <SolidColorBrush x:Key="NeutralButtonBackgroundBrush" Color="{StaticResource NeutralButtonBackgroundLight}" />
+            <SolidColorBrush x:Key="NeutralButtonForegroundBrush" Color="{StaticResource NeutralButtonForegroundLight}" />
+            <SolidColorBrush x:Key="NeutralButtonHoverBrush" Color="{StaticResource NeutralButtonHoverLight}" />
+            <SolidColorBrush x:Key="NeutralButtonPressedBrush" Color="{StaticResource NeutralButtonPressedLight}" />
+            <SolidColorBrush x:Key="NeutralButtonBorderBrush" Color="{StaticResource NeutralButtonBorderLight}" />
+
+            <!-- Accent (suggested) button -->
+            <SolidColorBrush x:Key="AccentButtonBackgroundBrush" Color="{StaticResource AccentButtonBackgroundLight}" />
+            <SolidColorBrush x:Key="AccentButtonForegroundBrush" Color="{StaticResource AccentButtonForegroundLight}" />
+            <SolidColorBrush x:Key="AccentButtonHoverBrush" Color="{StaticResource AccentButtonHoverLight}" />
+            <SolidColorBrush x:Key="AccentButtonPressedBrush" Color="{StaticResource AccentButtonPressedLight}" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="{StaticResource AccentButtonBorderLight}" />
+
+            <!-- Destructive button -->
+            <SolidColorBrush x:Key="DestructiveButtonBackgroundBrush" Color="{StaticResource DestructiveButtonBackgroundLight}" />
+            <SolidColorBrush x:Key="DestructiveButtonForegroundBrush" Color="{StaticResource DestructiveButtonForegroundLight}" />
+            <SolidColorBrush x:Key="DestructiveButtonHoverBrush" Color="{StaticResource DestructiveButtonHoverLight}" />
+            <SolidColorBrush x:Key="DestructiveButtonPressedBrush" Color="{StaticResource DestructiveButtonPressedLight}" />
+            <SolidColorBrush x:Key="DestructiveButtonBorderBrush" Color="{StaticResource DestructiveButtonBorderLight}" />
+
+            <!-- Flat button -->
+            <SolidColorBrush x:Key="FlatButtonBackgroundBrush" Color="{StaticResource FlatButtonBackgroundLight}" />
+            <SolidColorBrush x:Key="FlatButtonForegroundBrush" Color="{StaticResource FlatButtonForegroundLight}" />
+            <SolidColorBrush x:Key="FlatButtonHoverBrush" Color="{StaticResource FlatButtonHoverLight}" />
+            <SolidColorBrush x:Key="FlatButtonPressedBrush" Color="{StaticResource FlatButtonPressedLight}" />
+            <SolidColorBrush x:Key="FlatButtonBorderBrush" Color="{StaticResource FlatButtonBorderLight}" />
+
+            <!-- Interactive states -->
+            <SolidColorBrush x:Key="ControlBackgroundBrush" Color="{StaticResource ControlBackgroundLight}" />
+            <SolidColorBrush x:Key="ControlBorderBrush" Color="{StaticResource ControlBorderLight}" />
+            <SolidColorBrush x:Key="ControlHoverBrush" Color="{StaticResource ControlHoverLight}" />
+            <SolidColorBrush x:Key="ControlPressedBrush" Color="{StaticResource ControlPressedLight}" />
+            <SolidColorBrush x:Key="SelectionBackgroundBrush" Color="{StaticResource SelectionBackgroundLight}" />
+            <SolidColorBrush x:Key="SelectionHoverBrush" Color="{StaticResource SelectionHoverLight}" />
+
+            <!-- Scrollbar -->
+            <SolidColorBrush x:Key="ScrollbarTrackBrush" Color="{StaticResource ScrollbarTrackLight}" />
+            <SolidColorBrush x:Key="ScrollbarThumbBrush" Color="{StaticResource ScrollbarThumbLight}" />
+            <SolidColorBrush x:Key="ScrollbarThumbHoverBrush" Color="{StaticResource ScrollbarThumbHoverLight}" />
+
+            <!-- Menu / popup -->
+            <SolidColorBrush x:Key="MenuBackgroundBrush" Color="{StaticResource MenuBackgroundLight}" />
+            <SolidColorBrush x:Key="MenuForegroundBrush" Color="{StaticResource MenuForegroundLight}" />
+            <SolidColorBrush x:Key="MenuBorderBrush" Color="{StaticResource MenuBorderLight}" />
+            <SolidColorBrush x:Key="MenuItemHoverBrush" Color="{StaticResource MenuItemHoverLight}" />
+            <SolidColorBrush x:Key="MenuItemSelectedBrush" Color="{StaticResource MenuItemSelectedLight}" />
+
+            <!-- GNOME palette -->
+            <SolidColorBrush x:Key="Blue100Brush" Color="{StaticResource Blue100Light}" />
+            <SolidColorBrush x:Key="Blue300Brush" Color="{StaticResource Blue300Light}" />
+            <SolidColorBrush x:Key="Blue500Brush" Color="{StaticResource Blue500Light}" />
+            <SolidColorBrush x:Key="Blue700Brush" Color="{StaticResource Blue700Light}" />
+            <SolidColorBrush x:Key="Blue900Brush" Color="{StaticResource Blue900Light}" />
+            <SolidColorBrush x:Key="Green100Brush" Color="{StaticResource Green100Light}" />
+            <SolidColorBrush x:Key="Green300Brush" Color="{StaticResource Green300Light}" />
+            <SolidColorBrush x:Key="Green500Brush" Color="{StaticResource Green500Light}" />
+            <SolidColorBrush x:Key="Green700Brush" Color="{StaticResource Green700Light}" />
+            <SolidColorBrush x:Key="Green900Brush" Color="{StaticResource Green900Light}" />
+            <SolidColorBrush x:Key="Yellow100Brush" Color="{StaticResource Yellow100Light}" />
+            <SolidColorBrush x:Key="Yellow300Brush" Color="{StaticResource Yellow300Light}" />
+            <SolidColorBrush x:Key="Yellow500Brush" Color="{StaticResource Yellow500Light}" />
+            <SolidColorBrush x:Key="Yellow700Brush" Color="{StaticResource Yellow700Light}" />
+            <SolidColorBrush x:Key="Yellow900Brush" Color="{StaticResource Yellow900Light}" />
+            <SolidColorBrush x:Key="Orange100Brush" Color="{StaticResource Orange100Light}" />
+            <SolidColorBrush x:Key="Orange300Brush" Color="{StaticResource Orange300Light}" />
+            <SolidColorBrush x:Key="Orange500Brush" Color="{StaticResource Orange500Light}" />
+            <SolidColorBrush x:Key="Orange700Brush" Color="{StaticResource Orange700Light}" />
+            <SolidColorBrush x:Key="Orange900Brush" Color="{StaticResource Orange900Light}" />
+            <SolidColorBrush x:Key="Red100Brush" Color="{StaticResource Red100Light}" />
+            <SolidColorBrush x:Key="Red300Brush" Color="{StaticResource Red300Light}" />
+            <SolidColorBrush x:Key="Red500Brush" Color="{StaticResource Red500Light}" />
+            <SolidColorBrush x:Key="Red700Brush" Color="{StaticResource Red700Light}" />
+            <SolidColorBrush x:Key="Red900Brush" Color="{StaticResource Red900Light}" />
+            <SolidColorBrush x:Key="Purple100Brush" Color="{StaticResource Purple100Light}" />
+            <SolidColorBrush x:Key="Purple300Brush" Color="{StaticResource Purple300Light}" />
+            <SolidColorBrush x:Key="Purple500Brush" Color="{StaticResource Purple500Light}" />
+            <SolidColorBrush x:Key="Purple700Brush" Color="{StaticResource Purple700Light}" />
+            <SolidColorBrush x:Key="Purple900Brush" Color="{StaticResource Purple900Light}" />
+            <SolidColorBrush x:Key="Brown100Brush" Color="{StaticResource Brown100Light}" />
+            <SolidColorBrush x:Key="Brown300Brush" Color="{StaticResource Brown300Light}" />
+            <SolidColorBrush x:Key="Brown500Brush" Color="{StaticResource Brown500Light}" />
+            <SolidColorBrush x:Key="Brown700Brush" Color="{StaticResource Brown700Light}" />
+            <SolidColorBrush x:Key="Brown900Brush" Color="{StaticResource Brown900Light}" />
+            <SolidColorBrush x:Key="Light100Brush" Color="{StaticResource Light100Light}" />
+            <SolidColorBrush x:Key="Light300Brush" Color="{StaticResource Light300Light}" />
+            <SolidColorBrush x:Key="Light500Brush" Color="{StaticResource Light500Light}" />
+            <SolidColorBrush x:Key="Light700Brush" Color="{StaticResource Light700Light}" />
+            <SolidColorBrush x:Key="Light900Brush" Color="{StaticResource Light900Light}" />
+            <SolidColorBrush x:Key="Dark100Brush" Color="{StaticResource Dark100Light}" />
+            <SolidColorBrush x:Key="Dark300Brush" Color="{StaticResource Dark300Light}" />
+            <SolidColorBrush x:Key="Dark500Brush" Color="{StaticResource Dark500Light}" />
+            <SolidColorBrush x:Key="Dark700Brush" Color="{StaticResource Dark700Light}" />
+            <SolidColorBrush x:Key="Dark900Brush" Color="{StaticResource Dark900Light}" />
+        </ResourceDictionary>
+
+        <!-- ==================== DARK ==================== -->
+        <ResourceDictionary x:Key="Dark">
+            <!-- Surfaces -->
+            <SolidColorBrush x:Key="WindowBackgroundBrush" Color="{StaticResource WindowBackgroundDark}" />
+            <SolidColorBrush x:Key="ViewBackgroundBrush" Color="{StaticResource ViewBackgroundDark}" />
+            <SolidColorBrush x:Key="HeaderBarBackgroundBrush" Color="{StaticResource HeaderBarBackgroundDark}" />
+            <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="{StaticResource SidebarBackgroundDark}" />
+            <SolidColorBrush x:Key="SidebarBackdropBrush" Color="{StaticResource SidebarBackdropDark}" />
+            <SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackgroundDark}" />
+
+            <!-- Text -->
+            <SolidColorBrush x:Key="WindowForegroundBrush" Color="{StaticResource WindowForegroundDark}" />
+            <SolidColorBrush x:Key="ViewForegroundBrush" Color="{StaticResource ViewForegroundDark}" />
+            <SolidColorBrush x:Key="HeaderBarForegroundBrush" Color="{StaticResource HeaderBarForegroundDark}" />
+            <SolidColorBrush x:Key="SidebarForegroundBrush" Color="{StaticResource SidebarForegroundDark}" />
+            <SolidColorBrush x:Key="CardForegroundBrush" Color="{StaticResource CardForegroundDark}" />
+            <SolidColorBrush x:Key="SecondaryTextBrush" Color="{StaticResource SecondaryTextDark}" />
+            <SolidColorBrush x:Key="DisabledTextBrush" Color="{StaticResource DisabledTextDark}" />
+            <SolidColorBrush x:Key="PlaceholderTextBrush" Color="{StaticResource PlaceholderTextDark}" />
+
+            <!-- Accent -->
+            <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColorDark}" />
+            <SolidColorBrush x:Key="AccentBackgroundBrush" Color="{StaticResource AccentBackgroundDark}" />
+            <SolidColorBrush x:Key="AccentForegroundBrush" Color="{StaticResource AccentForegroundDark}" />
+
+            <!-- Borders -->
+            <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderDark}" />
+            <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleDark}" />
+
+            <!-- Status -->
+            <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColorDark}" />
+            <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColorDark}" />
+            <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColorDark}" />
+
+            <!-- Focus ring -->
+            <SolidColorBrush x:Key="FocusRingBrush" Color="{StaticResource FocusRingDark}" />
+
+            <!-- Neutral button -->
+            <SolidColorBrush x:Key="NeutralButtonBackgroundBrush" Color="{StaticResource NeutralButtonBackgroundDark}" />
+            <SolidColorBrush x:Key="NeutralButtonForegroundBrush" Color="{StaticResource NeutralButtonForegroundDark}" />
+            <SolidColorBrush x:Key="NeutralButtonHoverBrush" Color="{StaticResource NeutralButtonHoverDark}" />
+            <SolidColorBrush x:Key="NeutralButtonPressedBrush" Color="{StaticResource NeutralButtonPressedDark}" />
+            <SolidColorBrush x:Key="NeutralButtonBorderBrush" Color="{StaticResource NeutralButtonBorderDark}" />
+
+            <!-- Accent (suggested) button -->
+            <SolidColorBrush x:Key="AccentButtonBackgroundBrush" Color="{StaticResource AccentButtonBackgroundDark}" />
+            <SolidColorBrush x:Key="AccentButtonForegroundBrush" Color="{StaticResource AccentButtonForegroundDark}" />
+            <SolidColorBrush x:Key="AccentButtonHoverBrush" Color="{StaticResource AccentButtonHoverDark}" />
+            <SolidColorBrush x:Key="AccentButtonPressedBrush" Color="{StaticResource AccentButtonPressedDark}" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="{StaticResource AccentButtonBorderDark}" />
+
+            <!-- Destructive button -->
+            <SolidColorBrush x:Key="DestructiveButtonBackgroundBrush" Color="{StaticResource DestructiveButtonBackgroundDark}" />
+            <SolidColorBrush x:Key="DestructiveButtonForegroundBrush" Color="{StaticResource DestructiveButtonForegroundDark}" />
+            <SolidColorBrush x:Key="DestructiveButtonHoverBrush" Color="{StaticResource DestructiveButtonHoverDark}" />
+            <SolidColorBrush x:Key="DestructiveButtonPressedBrush" Color="{StaticResource DestructiveButtonPressedDark}" />
+            <SolidColorBrush x:Key="DestructiveButtonBorderBrush" Color="{StaticResource DestructiveButtonBorderDark}" />
+
+            <!-- Flat button -->
+            <SolidColorBrush x:Key="FlatButtonBackgroundBrush" Color="{StaticResource FlatButtonBackgroundDark}" />
+            <SolidColorBrush x:Key="FlatButtonForegroundBrush" Color="{StaticResource FlatButtonForegroundDark}" />
+            <SolidColorBrush x:Key="FlatButtonHoverBrush" Color="{StaticResource FlatButtonHoverDark}" />
+            <SolidColorBrush x:Key="FlatButtonPressedBrush" Color="{StaticResource FlatButtonPressedDark}" />
+            <SolidColorBrush x:Key="FlatButtonBorderBrush" Color="{StaticResource FlatButtonBorderDark}" />
+
+            <!-- Interactive states -->
+            <SolidColorBrush x:Key="ControlBackgroundBrush" Color="{StaticResource ControlBackgroundDark}" />
+            <SolidColorBrush x:Key="ControlBorderBrush" Color="{StaticResource ControlBorderDark}" />
+            <SolidColorBrush x:Key="ControlHoverBrush" Color="{StaticResource ControlHoverDark}" />
+            <SolidColorBrush x:Key="ControlPressedBrush" Color="{StaticResource ControlPressedDark}" />
+            <SolidColorBrush x:Key="SelectionBackgroundBrush" Color="{StaticResource SelectionBackgroundDark}" />
+            <SolidColorBrush x:Key="SelectionHoverBrush" Color="{StaticResource SelectionHoverDark}" />
+
+            <!-- Scrollbar -->
+            <SolidColorBrush x:Key="ScrollbarTrackBrush" Color="{StaticResource ScrollbarTrackDark}" />
+            <SolidColorBrush x:Key="ScrollbarThumbBrush" Color="{StaticResource ScrollbarThumbDark}" />
+            <SolidColorBrush x:Key="ScrollbarThumbHoverBrush" Color="{StaticResource ScrollbarThumbHoverDark}" />
+
+            <!-- Menu / popup -->
+            <SolidColorBrush x:Key="MenuBackgroundBrush" Color="{StaticResource MenuBackgroundDark}" />
+            <SolidColorBrush x:Key="MenuForegroundBrush" Color="{StaticResource MenuForegroundDark}" />
+            <SolidColorBrush x:Key="MenuBorderBrush" Color="{StaticResource MenuBorderDark}" />
+            <SolidColorBrush x:Key="MenuItemHoverBrush" Color="{StaticResource MenuItemHoverDark}" />
+            <SolidColorBrush x:Key="MenuItemSelectedBrush" Color="{StaticResource MenuItemSelectedDark}" />
+
+            <!-- GNOME palette (same in both variants) -->
+            <SolidColorBrush x:Key="Blue100Brush" Color="{StaticResource Blue100Dark}" />
+            <SolidColorBrush x:Key="Blue300Brush" Color="{StaticResource Blue300Dark}" />
+            <SolidColorBrush x:Key="Blue500Brush" Color="{StaticResource Blue500Dark}" />
+            <SolidColorBrush x:Key="Blue700Brush" Color="{StaticResource Blue700Dark}" />
+            <SolidColorBrush x:Key="Blue900Brush" Color="{StaticResource Blue900Dark}" />
+            <SolidColorBrush x:Key="Green100Brush" Color="{StaticResource Green100Dark}" />
+            <SolidColorBrush x:Key="Green300Brush" Color="{StaticResource Green300Dark}" />
+            <SolidColorBrush x:Key="Green500Brush" Color="{StaticResource Green500Dark}" />
+            <SolidColorBrush x:Key="Green700Brush" Color="{StaticResource Green700Dark}" />
+            <SolidColorBrush x:Key="Green900Brush" Color="{StaticResource Green900Dark}" />
+            <SolidColorBrush x:Key="Yellow100Brush" Color="{StaticResource Yellow100Dark}" />
+            <SolidColorBrush x:Key="Yellow300Brush" Color="{StaticResource Yellow300Dark}" />
+            <SolidColorBrush x:Key="Yellow500Brush" Color="{StaticResource Yellow500Dark}" />
+            <SolidColorBrush x:Key="Yellow700Brush" Color="{StaticResource Yellow700Dark}" />
+            <SolidColorBrush x:Key="Yellow900Brush" Color="{StaticResource Yellow900Dark}" />
+            <SolidColorBrush x:Key="Orange100Brush" Color="{StaticResource Orange100Dark}" />
+            <SolidColorBrush x:Key="Orange300Brush" Color="{StaticResource Orange300Dark}" />
+            <SolidColorBrush x:Key="Orange500Brush" Color="{StaticResource Orange500Dark}" />
+            <SolidColorBrush x:Key="Orange700Brush" Color="{StaticResource Orange700Dark}" />
+            <SolidColorBrush x:Key="Orange900Brush" Color="{StaticResource Orange900Dark}" />
+            <SolidColorBrush x:Key="Red100Brush" Color="{StaticResource Red100Dark}" />
+            <SolidColorBrush x:Key="Red300Brush" Color="{StaticResource Red300Dark}" />
+            <SolidColorBrush x:Key="Red500Brush" Color="{StaticResource Red500Dark}" />
+            <SolidColorBrush x:Key="Red700Brush" Color="{StaticResource Red700Dark}" />
+            <SolidColorBrush x:Key="Red900Brush" Color="{StaticResource Red900Dark}" />
+            <SolidColorBrush x:Key="Purple100Brush" Color="{StaticResource Purple100Dark}" />
+            <SolidColorBrush x:Key="Purple300Brush" Color="{StaticResource Purple300Dark}" />
+            <SolidColorBrush x:Key="Purple500Brush" Color="{StaticResource Purple500Dark}" />
+            <SolidColorBrush x:Key="Purple700Brush" Color="{StaticResource Purple700Dark}" />
+            <SolidColorBrush x:Key="Purple900Brush" Color="{StaticResource Purple900Dark}" />
+            <SolidColorBrush x:Key="Brown100Brush" Color="{StaticResource Brown100Dark}" />
+            <SolidColorBrush x:Key="Brown300Brush" Color="{StaticResource Brown300Dark}" />
+            <SolidColorBrush x:Key="Brown500Brush" Color="{StaticResource Brown500Dark}" />
+            <SolidColorBrush x:Key="Brown700Brush" Color="{StaticResource Brown700Dark}" />
+            <SolidColorBrush x:Key="Brown900Brush" Color="{StaticResource Brown900Dark}" />
+            <SolidColorBrush x:Key="Light100Brush" Color="{StaticResource Light100Dark}" />
+            <SolidColorBrush x:Key="Light300Brush" Color="{StaticResource Light300Dark}" />
+            <SolidColorBrush x:Key="Light500Brush" Color="{StaticResource Light500Dark}" />
+            <SolidColorBrush x:Key="Light700Brush" Color="{StaticResource Light700Dark}" />
+            <SolidColorBrush x:Key="Light900Brush" Color="{StaticResource Light900Dark}" />
+            <SolidColorBrush x:Key="Dark100Brush" Color="{StaticResource Dark100Dark}" />
+            <SolidColorBrush x:Key="Dark300Brush" Color="{StaticResource Dark300Dark}" />
+            <SolidColorBrush x:Key="Dark500Brush" Color="{StaticResource Dark500Dark}" />
+            <SolidColorBrush x:Key="Dark700Brush" Color="{StaticResource Dark700Dark}" />
+            <SolidColorBrush x:Key="Dark900Brush" Color="{StaticResource Dark900Dark}" />
+        </ResourceDictionary>
+
+    </ResourceDictionary.ThemeDictionaries>
+
+</ResourceDictionary>

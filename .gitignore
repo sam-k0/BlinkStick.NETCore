@@ -398,3 +398,5 @@ FodyWeavers.xsd
 *.sln.iml
 BlinkStickLinux/visual.py
 /.flatpak-builder
+flatpak-dotnet-generator.py
+/docs/temp

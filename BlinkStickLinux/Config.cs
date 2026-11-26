@@ -4,6 +4,8 @@ public class Config
 {
     public Tuple<int, int, int> ?StartupColor { get; set; }
     public bool ?TurnOffOnExit { get; set; }
+    // "Light" | "Dark" | "System"; null means "System" (follow the OS).
+    public string ?Theme { get; set; }
 }
 
 public class ConfigWriter

@@ -10,16 +10,24 @@ namespace BlinkStickLinux;
 
 public partial class MainWindow : Window
 {
-    private readonly ConfigWriter configWriter = new();
+    private readonly ConfigWriter configWriter;
     private readonly BlinkStickFlex blinkstick = new();
 
-    public MainWindow()
+    public MainWindow() : this(null)
     {
+    }
+
+    public MainWindow(ConfigWriter? config)
+    {
+        configWriter = config ?? new ConfigWriter();
         InitializeComponent();
 
         colorPicker.ColorChanged += (s, e) => UpdatePreview();
         setColorButton.Click += SetColor_Click;
         saveConfigButton.Click += SaveConfig_Click;
+        themeLightMenuItem.Click += (s, e) => SetTheme("Light");
+        themeDarkMenuItem.Click += (s, e) => SetTheme("Dark");
+        themeSystemMenuItem.Click += (s, e) => SetTheme("System");
 
         turnOffSwitch.IsChecked = configWriter.loadedConfig.TurnOffOnExit == true;
         turnOffSwitch.IsCheckedChanged += (s, e) => SaveTurnOff(turnOffSwitch.IsChecked == true);
@@ -139,10 +147,32 @@ public partial class MainWindow : Window
         }
     }
 
+    private void SetTheme(string theme)
+    {
+        // Apply immediately, then persist so the choice survives restarts.
+        ((App)Application.Current).ApplyTheme(theme);
+
+        var config = configWriter.loadedConfig;
+        if (config == null)
+        {
+            return;
+        }
+        config.Theme = theme;
+        try
+        {
+            configWriter.Save(config);
+        }
+        catch (Exception ex)
+        {
+            SetStatus($"Could not save theme: {ex.Message}");
+        }
+    }
+
     private void SetStatus(string message)
     {
+        // Foreground is left to the theme (SecondaryTextBrush) so it adapts to
+        // light/dark automatically.
         statusText.Text = message;
-        statusText.Foreground = new SolidColorBrush(Color.FromUInt32(0xFF1A1A1A));
     }
 
     protected override void OnClosing(WindowClosingEventArgs e)

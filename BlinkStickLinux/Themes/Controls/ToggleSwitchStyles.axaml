@@ -1,0 +1,136 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+
+    <!-- Adwaita ToggleSwitch. Pill track, sliding circular knob.
+         The knob position is driven by the control's code-behind, which sets
+         Canvas.Left on PART_MovingKnobs as a local value (Left=0 off,
+         Left=switchKnob.Bounds.Width on). So the knob canvas must be KNOB-sized
+         and left-aligned in the track: at Left=knobWidth the knob lands flush
+         right. A 2px left margin insets it from both ends.
+         GNOME switches carry no On/Off text, so the content presenters are
+         omitted (their defaults "On"/"Off" would otherwise render in the pill). -->
+    <ControlTheme x:Key="{x:Type ToggleSwitch}" TargetType="ToggleSwitch">
+        <Setter Property="Foreground" Value="{DynamicResource ViewForegroundBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="MinHeight" Value="26" />
+        <Setter Property="FontFamily" Value="{DynamicResource AdwaitaFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="KnobTransitions">
+            <Transitions>
+                <DoubleTransition Easing="CubicEaseOut" Property="Canvas.Left" Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid RowDefinitions="Auto,*"
+                      TemplatedControl.IsTemplateFocusTarget="True">
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Grid.Row="0"
+                                      VerticalAlignment="Top"
+                                      Margin="0,0,0,6"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+
+                    <!-- Panel (not Grid) so the focus ring doesn't stretch the
+                         track: the track stays exactly 48x26. -->
+                    <Panel Grid.Row="1"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Center">
+
+                        <!-- Track -->
+                        <Border x:Name="PART_Track"
+                                Width="48" Height="26"
+                                Background="{DynamicResource ControlBorderBrush}"
+                                BorderThickness="0"
+                                CornerRadius="13" />
+
+                        <!-- Knob: canvas is exactly knob-sized (22x22) and centered
+                             in the Panel; the inner grid fills it, so the knob is
+                             dead-center in the track. (VerticalAlignment would be
+                             ignored inside a Canvas, so centering happens here,
+                             on the canvas, in the Panel.) The code moves
+                             PART_MovingKnobs to Canvas.Left = 22 when on, landing
+                             it at the right end of the track. -->
+                        <Canvas x:Name="PART_SwitchKnob"
+                                Width="22" Height="22"
+                                Margin="2,0,0,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center">
+                            <Grid x:Name="PART_MovingKnobs"
+                                  Width="22" Height="22"
+                                  VerticalAlignment="Center">
+                                <Ellipse x:Name="PART_Knob"
+                                         Width="22" Height="22"
+                                         Fill="{DynamicResource AccentForegroundBrush}" />
+                            </Grid>
+                        </Canvas>
+
+                        <!-- Focus ring: 2px larger than the track on all sides.
+                             The -2 margin makes its outer size 48x26, so it does
+                             not inflate the Panel and stays centered over the
+                             track. -->
+                        <Border x:Name="PART_FocusRing"
+                                Width="52" Height="30"
+                                Margin="-2"
+                                Background="Transparent"
+                                BorderBrush="{DynamicResource FocusRingBrush}"
+                                BorderThickness="{DynamicResource FocusRingThickness}"
+                                CornerRadius="15"
+                                IsHitTestVisible="False"
+                                IsVisible="False" />
+                    </Panel>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="RecognizesAccessKey" Value="True" />
+        </Style>
+        <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter:empty">
+            <Setter Property="Margin" Value="0" />
+        </Style>
+
+        <!-- Checked (on): accent track -->
+        <Style Selector="^:checked /template/ Border#PART_Track">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundBrush}" />
+        </Style>
+
+        <!-- Unchecked (off): neutral track -->
+        <Style Selector="^:unchecked /template/ Border#PART_Track">
+            <Setter Property="Background" Value="{DynamicResource ControlBorderBrush}" />
+        </Style>
+
+        <!-- Hover -->
+        <Style Selector="^:pointerover:not(:checked) /template/ Border#PART_Track">
+            <Setter Property="Opacity" Value="0.85" />
+        </Style>
+        <Style Selector="^:pointerover:checked /template/ Border#PART_Track">
+            <Setter Property="Opacity" Value="0.9" />
+        </Style>
+
+        <!-- Disabled -->
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource DisabledTextBrush}" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+        <Style Selector="^:disabled /template/ Border#PART_Track">
+            <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+        <Style Selector="^:disabled /template/ Ellipse#PART_Knob">
+            <Setter Property="Fill" Value="{DynamicResource DisabledTextBrush}" />
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+
+        <!-- Focus -->
+        <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

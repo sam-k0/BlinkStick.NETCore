@@ -1,0 +1,120 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+
+    <!-- Adwaita Button. The base theme reads Background/Foreground/BorderBrush/
+         CornerRadius via TemplateBinding so variants can restyle by class. -->
+    <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource NeutralButtonBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource NeutralButtonForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NeutralButtonBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ControlBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ButtonCornerRadius}" />
+        <Setter Property="Padding" Value="{DynamicResource ButtonPadding}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ButtonHeight}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FontFamily" Value="{DynamicResource AdwaitaFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightMedium}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Border x:Name="PART_Border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter x:Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Margin="{TemplateBinding Padding}" />
+                    </Border>
+                    <Border x:Name="PART_FocusRing"
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource FocusRingBrush}"
+                            BorderThickness="{DynamicResource FocusRingThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Margin="-2"
+                            IsHitTestVisible="False"
+                            IsVisible="False" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- Base (neutral) interaction states -->
+        <Style Selector="^:pointerover /template/ Border#PART_Border">
+            <Setter Property="Background" Value="{DynamicResource NeutralButtonHoverBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#PART_Border">
+            <Setter Property="Background" Value="{DynamicResource NeutralButtonPressedBrush}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource DisabledTextBrush}" />
+            <Setter Property="Background" Value="{DynamicResource ControlHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+        <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <!-- Suggested (accent) -->
+        <Style Selector="^.suggested">
+            <Setter Property="Background" Value="{DynamicResource AccentButtonBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentButtonForegroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentButtonBorderBrush}" />
+        </Style>
+        <Style Selector="^.suggested:pointerover /template/ Border#PART_Border">
+            <Setter Property="Background" Value="{DynamicResource AccentButtonHoverBrush}" />
+        </Style>
+        <Style Selector="^.suggested:pressed /template/ Border#PART_Border">
+            <Setter Property="Background" Value="{DynamicResource AccentButtonPressedBrush}" />
+        </Style>
+
+        <!-- Destructive -->
+        <Style Selector="^.destructive">
+            <Setter Property="Background" Value="{DynamicResource DestructiveButtonBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource DestructiveButtonForegroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource DestructiveButtonBorderBrush}" />
+        </Style>
+        <Style Selector="^.destructive:pointerover /template/ Border#PART_Border">
+            <Setter Property="Background" Value="{DynamicResource DestructiveButtonHoverBrush}" />
+        </Style>
+        <Style Selector="^.destructive:pressed /template/ Border#PART_Border">
+            <Setter Property="Background" Value="{DynamicResource DestructiveButtonPressedBrush}" />
+        </Style>
+
+        <!-- Flat (header bar / toolbar) -->
+        <Style Selector="^.flat">
+            <Setter Property="Background" Value="{DynamicResource FlatButtonBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource FlatButtonForegroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FlatButtonBorderBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="^.flat:pointerover /template/ Border#PART_Border">
+            <Setter Property="Background" Value="{DynamicResource FlatButtonHoverBrush}" />
+        </Style>
+        <Style Selector="^.flat:pressed /template/ Border#PART_Border">
+            <Setter Property="Background" Value="{DynamicResource FlatButtonPressedBrush}" />
+        </Style>
+
+        <!-- Circular (icon-only) -->
+        <Style Selector="^.circular">
+            <Setter Property="CornerRadius" Value="{DynamicResource CircularCornerRadius}" />
+            <Setter Property="MinWidth" Value="{DynamicResource ButtonHeight}" />
+            <Setter Property="MinHeight" Value="{DynamicResource ButtonHeight}" />
+        </Style>
+
+        <!-- Pill -->
+        <Style Selector="^.pill">
+            <Setter Property="CornerRadius" Value="{DynamicResource PillCornerRadius}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>
