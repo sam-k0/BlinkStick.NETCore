@@ -22,7 +22,6 @@ public partial class MainWindow : Window
         configWriter = config ?? new ConfigWriter();
         InitializeComponent();
 
-        colorPicker.ColorChanged += (s, e) => UpdatePreview();
         setColorButton.Click += SetColor_Click;
         saveConfigButton.Click += SaveConfig_Click;
         themeLightMenuItem.Click += (s, e) => SetTheme("Light");
@@ -32,8 +31,6 @@ public partial class MainWindow : Window
         turnOffSwitch.IsChecked = configWriter.loadedConfig.TurnOffOnExit == true;
         turnOffSwitch.IsCheckedChanged += (s, e) => SaveTurnOff(turnOffSwitch.IsChecked == true);
 
-        UpdatePreview();
-
         // Load config
         Console.WriteLine("Loading config");
         ApplyConfig();
@@ -41,7 +38,7 @@ public partial class MainWindow : Window
 
     private void SetColor_Click(object? sender, RoutedEventArgs e)
     {
-        var c = colorPicker.Color;
+        var c = colorView.Color;
         try
         {
             blinkstick.SetColorAll(0, new byte[] { c.R, c.G, c.B });
@@ -66,8 +63,7 @@ public partial class MainWindow : Window
         byte b = byte.Parse(parts[2]);
 
         // reflect the preset in the picker + preview, then apply
-        colorPicker.Color = MakeColor(r, g, b);
-        UpdatePreview();
+        colorView.Color = MakeColor(r, g, b);
         try
         {
             blinkstick.SetColorAll(0, new byte[] { r, g, b });
@@ -84,7 +80,7 @@ public partial class MainWindow : Window
         // Save into the loaded config so TurnOffOnExit is preserved and the
         // in-memory copy stays in sync with the file.
         var config = configWriter.loadedConfig;
-        var c = colorPicker.Color;
+        var c = colorView.Color;
         config.StartupColor = new Tuple<int, int, int>(c.R, c.G, c.B);
 
         try
@@ -96,27 +92,6 @@ public partial class MainWindow : Window
         {
             SetStatus($"Could not save config: {ex.Message}");
         }
-    }
-
-    private void UpdatePreview()
-    {
-        var c = colorPicker.Color;
-        var r = c.R;
-        var g = c.G;
-        var b = c.B;
-        var color = MakeColor(r, g, b);
-        var contrast = Contrast(color);
-        var colorBrush = new SolidColorBrush(color);
-        var contrastBrush = new SolidColorBrush(contrast);
-
-        previewSwatch.Background = colorBrush;
-        previewHex.Foreground = contrastBrush;
-        previewRgb.Foreground = contrastBrush;
-        previewHex.Text = Hex(r, g, b);
-        previewRgb.Text = $"R {r}   G {g}   B {b}";
-
-        setColorButton.Background = colorBrush;
-        setColorButton.Foreground = contrastBrush;
     }
 
     private static Color MakeColor(byte r, byte g, byte b) => Color.FromArgb(255, r, g, b);
@@ -209,8 +184,7 @@ public partial class MainWindow : Window
         }
 
         // Reflect the startup color in the picker so the preview matches.
-        colorPicker.Color = MakeColor((byte)loadedConfig.StartupColor.Item1, (byte)loadedConfig.StartupColor.Item2, (byte)loadedConfig.StartupColor.Item3);
-        UpdatePreview();
+        colorView.Color = MakeColor((byte)loadedConfig.StartupColor.Item1, (byte)loadedConfig.StartupColor.Item2, (byte)loadedConfig.StartupColor.Item3);
 
         try
         {

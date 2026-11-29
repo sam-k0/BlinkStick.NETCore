@@ -1,201 +1,186 @@
 <Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="BlinkStickLinux.MainWindow"
-        Title="BlinkStick Control Panel"
-        Width="720"
-        Height="760"
-        MinWidth="560">
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		x:Class="BlinkStickLinux.MainWindow"
+		Title="BlinkStick Control Panel"
+		Width="720"
+		Height="760"
+		MinWidth="560">
 
-        <DockPanel>
+	<DockPanel>
 
-            <!-- Adwaita header bar -->
-            <Border DockPanel.Dock="Top"
-                    Background="{DynamicResource HeaderBarBackgroundBrush}"
-                    BorderBrush="{DynamicResource BorderSubtleBrush}"
-                    BorderThickness="0,0,0,1"
-                    Height="{DynamicResource HeaderBarHeight}">
-                <Grid ColumnDefinitions="Auto,*,Auto">
-                    <StackPanel Grid.Column="0"
-                                Orientation="Horizontal"
-                                Spacing="8"
-                                Margin="16,0,0,0"
-                                VerticalAlignment="Center">
-                        <TextBlock Text="BlinkStick"
-                                   FontSize="{DynamicResource FontSizeHeading}"
-                                   FontWeight="{DynamicResource FontWeightSemiBold}"
-                                   Foreground="{DynamicResource HeaderBarForegroundBrush}" />
-                    </StackPanel>
+		<!-- Adwaita header bar -->
+		<Border DockPanel.Dock="Top"
+				Background="{DynamicResource HeaderBarBackgroundBrush}"
+				BorderBrush="{DynamicResource BorderSubtleBrush}"
+				BorderThickness="0,0,0,1"
+				Height="{DynamicResource HeaderBarHeight}">
+			<Grid ColumnDefinitions="Auto,*,Auto">
+				<StackPanel Grid.Column="0"
+							Orientation="Horizontal"
+							Spacing="8"
+							Margin="16,0,0,0"
+							VerticalAlignment="Center">
+					<TextBlock Text="BlinkStick"
+							   FontSize="{DynamicResource FontSizeHeading}"
+							   FontWeight="{DynamicResource FontWeightSemiBold}"
+							   Foreground="{DynamicResource HeaderBarForegroundBrush}" />
+				</StackPanel>
 
-                    <TextBlock Grid.Column="1"
-                               Text="Control Panel"
-                               FontSize="{DynamicResource FontSizeHeaderBarTitle}"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center"
-                               Foreground="{DynamicResource HeaderBarForegroundBrush}" />
+				<TextBlock Grid.Column="1"
+						   Text="Control Panel"
+						   FontSize="{DynamicResource FontSizeHeaderBarTitle}"
+						   HorizontalAlignment="Center"
+						   VerticalAlignment="Center"
+						   Foreground="{DynamicResource HeaderBarForegroundBrush}" />
 
-                    <!-- Appearance menu (light / dark / system) -->
-                    <Menu Grid.Column="2"
-                          Margin="0,0,16,0"
-                          VerticalAlignment="Center">
-                        <MenuItem Header="Appearance">
-                            <MenuItem x:Name="themeLightMenuItem" Header="Light" />
-                            <MenuItem x:Name="themeDarkMenuItem" Header="Dark" />
-                            <MenuItem x:Name="themeSystemMenuItem" Header="System" />
-                        </MenuItem>
-                    </Menu>
-                </Grid>
-            </Border>
+				<!-- Appearance menu (light / dark / system) -->
+				<Menu Grid.Column="2"
+					  Margin="0,0,16,0"
+					  VerticalAlignment="Center">
+					<MenuItem Header="Appearance">
+						<MenuItem x:Name="themeLightMenuItem" Header="Light" />
+						<MenuItem x:Name="themeDarkMenuItem" Header="Dark" />
+						<MenuItem x:Name="themeSystemMenuItem" Header="System" />
+					</MenuItem>
+				</Menu>
+			</Grid>
+		</Border>
 
-            <!-- Content -->
-            <ScrollViewer>
-                <Border Background="{DynamicResource ViewBackgroundBrush}">
-                    <StackPanel Margin="{DynamicResource ContentPadding}"
-                                Spacing="{DynamicResource GroupSpacing}">
+		<!-- Content -->
+		<ScrollViewer>
+			<Border Background="{DynamicResource ViewBackgroundBrush}">
+				<StackPanel Margin="{DynamicResource ContentPadding}"
+							Spacing="{DynamicResource GroupSpacing}">
 
-                        <!-- Live color preview card -->
-                        <Border x:Name="previewSwatch"
-                                Background="{DynamicResource CardBackgroundBrush}"
-                                BorderBrush="{DynamicResource BorderSubtleBrush}"
-                                BorderThickness="1"
-                                CornerRadius="{DynamicResource CardCornerRadius}"
-                                Padding="{DynamicResource CardPadding}"
-                                MinHeight="120">
-                            <StackPanel Spacing="6"
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center">
-                                <TextBlock x:Name="previewHex"
-                                           FontSize="{DynamicResource FontSizeLargeTitle}"
-                                           FontWeight="{DynamicResource FontWeightBold}"
-                                           HorizontalAlignment="Center" />
-                                <TextBlock x:Name="previewRgb"
-                                           FontSize="{DynamicResource FontSizeBody}"
-                                           HorizontalAlignment="Center" />
-                            </StackPanel>
-                        </Border>
+					<!-- Live color preview card -->
+					<ColorView x:Name="colorView"
 
-                        <!-- Color picker -->
-                        <ColorPicker x:Name="colorPicker"
-                                     Width="220"
-                                     Height="44"
-                                     HorizontalAlignment="Center" />
+							   IsColorSpectrumVisible="True"
+							   IsColorPaletteVisible="False"
+							   IsColorComponentsVisible="False"
 
-                        <!-- Apply current color. Background/foreground are painted
-                             with the current color in code (UpdatePreview). -->
-                        <Button x:Name="setColorButton"
-                                Content="Set Color"
-                                Width="240"
-                                Height="44"
-                                FontSize="16"
-                                FontWeight="SemiBold"
-                                HorizontalAlignment="Center" />
+							   IsColorSpectrumSliderVisible="False"
+							   IsComponentSliderVisible="False"
+							   IsComponentTextInputVisible="False"
 
-                        <!-- Presets: Tag carries the RGB values, applied on click -->
-                        <TextBlock Text="Presets"
-                                   FontSize="{DynamicResource FontSizeHeading}"
-                                   FontWeight="{DynamicResource FontWeightSemiBold}"
-                                   Margin="2,8,0,0" />
+							   IsColorModelVisible="False"
+							   IsColorPreviewVisible="False"
+							   IsAccentColorsVisible="False"
 
-                        <WrapPanel Orientation="Horizontal">
-                                <Button Content="Red"
-                                        Width="132"
-                                        Height="56"
-                                        Margin="6"
-                                        Background="#FFFF0000"
-                                        Foreground="#FFFFFFFF"
-                                        Tag="255,0,0"
-                                        Click="Preset_Click" />
-                                <Button Content="Green"
-                                        Width="132"
-                                        Height="56"
-                                        Margin="6"
-                                        Background="#FF00FF00"
-                                        Foreground="#FFFFFFFF"
-                                        Tag="0,255,0"
-                                        Click="Preset_Click" />
-                                <Button Content="Blue"
-                                        Width="132"
-                                        Height="56"
-                                        Margin="6"
-                                        Background="#FF0000FF"
-                                        Foreground="#FFFFFFFF"
-                                        Tag="0,0,255"
-                                        Click="Preset_Click" />
-                                <Button Content="Yellow"
-                                        Width="132"
-                                        Height="56"
-                                        Margin="6"
-                                        Background="#FFFFFF00"
-                                        Foreground="#FF1A1A1A"
-                                        Tag="255,255,0"
-                                        Click="Preset_Click" />
-                                <Button Content="Purple"
-                                        Width="132"
-                                        Height="56"
-                                        Margin="6"
-                                        Background="#FFFF00FF"
-                                        Foreground="#FFFFFFFF"
-                                        Tag="255,0,255"
-                                        Click="Preset_Click" />
-                                <Button Content="Cyan"
-                                        Width="132"
-                                        Height="56"
-                                        Margin="6"
-                                        Background="#FF00FFFF"
-                                        Foreground="#FF1A1A1A"
-                                        Tag="0,255,255"
-                                        Click="Preset_Click" />
-                                <Button Content="White"
-                                        Width="132"
-                                        Height="56"
-                                        Margin="6"
-                                        Background="#FFFFFFFF"
-                                        Foreground="#FF1A1A1A"
-                                        Tag="255,255,255"
-                                        Click="Preset_Click" />
-                                <Button Content="Off"
-                                        Width="132"
-                                        Height="56"
-                                        Margin="6"
-                                        Background="#FF000000"
-                                        Foreground="#FFFFFFFF"
-                                        Tag="0,0,0"
-                                        Click="Preset_Click" />
-                        </WrapPanel>
+							   IsAlphaVisible="False"
+							   IsHexInputVisible="False"
+							   />
 
-                        <!-- Save config -->
-                        <Button x:Name="saveConfigButton"
-                                Content="Save Config"
-                                Width="240"
-                                Height="40"
-                                HorizontalAlignment="Center" />
 
-                        <!-- Status line for save results -->
-                        <TextBlock x:Name="statusText"
-                                   FontSize="{DynamicResource FontSizeBody}"
-                                   Foreground="{DynamicResource SecondaryTextBrush}"
-                                   HorizontalAlignment="Center"
-                                   TextWrapping="Wrap" />
+					<!-- Apply current color. Background/foreground are painted
+					with the current color in code (UpdatePreview). -->
+					<Button x:Name="setColorButton"
+							Content="Set Color"
+							Width="240"
+							Height="44"
+							FontSize="16"
+							FontWeight="SemiBold"
+							HorizontalAlignment="Center" />
 
-                        <!-- Preferences -->
-                        <Border Background="{DynamicResource CardBackgroundBrush}"
-                                BorderBrush="{DynamicResource BorderSubtleBrush}"
-                                BorderThickness="1"
-                                CornerRadius="{DynamicResource CardCornerRadius}"
-                                Padding="{DynamicResource CardPadding}">
-                            <StackPanel Orientation="Horizontal"
-                                        HorizontalAlignment="Center"
-                                        Spacing="12">
-                                <TextBlock Text="Turn off on exit"
-                                           FontSize="{DynamicResource FontSizeBody}"
-                                           VerticalAlignment="Center" />
-                                <ToggleSwitch x:Name="turnOffSwitch"
-                                             VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Border>
+					<!-- Presets: Tag carries the RGB values, applied on click -->
+					<TextBlock Text="Presets"
+							   FontSize="{DynamicResource FontSizeHeading}"
+							   FontWeight="{DynamicResource FontWeightSemiBold}"
+							   Margin="2,8,0,0" />
 
-                    </StackPanel>
-                </Border>
-            </ScrollViewer>
+					<WrapPanel Orientation="Horizontal">
+						<Button Content="Red"
+								Width="132"
+								Height="56"
+								Margin="6"
+								Background="#FFFF0000"
+								Foreground="#FFFFFFFF"
+								Tag="255,0,0"
+								Click="Preset_Click" />
+						<Button Content="Green"
+								Width="132"
+								Height="56"
+								Margin="6"
+								Background="#FF00FF00"
+								Foreground="#FFFFFFFF"
+								Tag="0,255,0"
+								Click="Preset_Click" />
+						<Button Content="Blue"
+								Width="132"
+								Height="56"
+								Margin="6"
+								Background="#FF0000FF"
+								Foreground="#FFFFFFFF"
+								Tag="0,0,255"
+								Click="Preset_Click" />
+						<Button Content="Yellow"
+								Width="132"
+								Height="56"
+								Margin="6"
+								Background="#FFFFFF00"
+								Foreground="#FF1A1A1A"
+								Tag="255,255,0"
+								Click="Preset_Click" />
+						<Button Content="Purple"
+								Width="132"
+								Height="56"
+								Margin="6"
+								Background="#FFFF00FF"
+								Foreground="#FFFFFFFF"
+								Tag="255,0,255"
+								Click="Preset_Click" />
+						<Button Content="Cyan"
+								Width="132"
+								Height="56"
+								Margin="6"
+								Background="#FF00FFFF"
+								Foreground="#FF1A1A1A"
+								Tag="0,255,255"
+								Click="Preset_Click" />
+						<Button Content="White"
+								Width="132"
+								Height="56"
+								Margin="6"
+								Background="#FFFFFFFF"
+								Foreground="#FF1A1A1A"
+								Tag="255,255,255"
+								Click="Preset_Click" />
+					</WrapPanel>
 
-        </DockPanel>
+					<!-- Save config -->
+					<Button x:Name="saveConfigButton"
+							Content="Save Config"
+							Width="240"
+							Height="40"
+							HorizontalAlignment="Center" />
+
+					<!-- Status line for save results -->
+					<TextBlock x:Name="statusText"
+							   FontSize="{DynamicResource FontSizeBody}"
+							   Foreground="{DynamicResource SecondaryTextBrush}"
+							   HorizontalAlignment="Center"
+							   TextWrapping="Wrap" />
+
+					<!-- Preferences -->
+					<Border Background="{DynamicResource CardBackgroundBrush}"
+							BorderBrush="{DynamicResource BorderSubtleBrush}"
+							BorderThickness="1"
+							CornerRadius="{DynamicResource CardCornerRadius}"
+							Padding="{DynamicResource CardPadding}">
+						<StackPanel Orientation="Horizontal"
+									HorizontalAlignment="Center"
+									Spacing="12">
+							<TextBlock Text="Turn off on exit"
+									   FontSize="{DynamicResource FontSizeBody}"
+									   VerticalAlignment="Center" />
+							<ToggleSwitch x:Name="turnOffSwitch"
+										  VerticalAlignment="Center" />
+						</StackPanel>
+					</Border>
+
+				</StackPanel>
+			</Border>
+		</ScrollViewer>
+
+	</DockPanel>
 </Window>
