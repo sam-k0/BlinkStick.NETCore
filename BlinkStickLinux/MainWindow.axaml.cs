@@ -24,9 +24,6 @@ public partial class MainWindow : Window
 
         setColorButton.Click += SetColor_Click;
         saveConfigButton.Click += SaveConfig_Click;
-        themeLightMenuItem.Click += (s, e) => SetTheme("Light");
-        themeDarkMenuItem.Click += (s, e) => SetTheme("Dark");
-        themeSystemMenuItem.Click += (s, e) => SetTheme("System");
 
         turnOffSwitch.IsChecked = configWriter.loadedConfig.TurnOffOnExit == true;
         turnOffSwitch.IsCheckedChanged += (s, e) => SaveTurnOff(turnOffSwitch.IsChecked == true);
@@ -119,27 +116,6 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             SetStatus($"Could not save config: {ex.Message}");
-        }
-    }
-
-    private void SetTheme(string theme)
-    {
-        // Apply immediately, then persist so the choice survives restarts.
-        ((App)Application.Current).ApplyTheme(theme);
-
-        var config = configWriter.loadedConfig;
-        if (config == null)
-        {
-            return;
-        }
-        config.Theme = theme;
-        try
-        {
-            configWriter.Save(config);
-        }
-        catch (Exception ex)
-        {
-            SetStatus($"Could not save theme: {ex.Message}");
         }
     }
 
