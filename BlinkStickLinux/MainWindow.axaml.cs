@@ -35,7 +35,7 @@ public partial class MainWindow : Window
 
     private void SetColor_Click(object? sender, RoutedEventArgs e)
     {
-        var c = colorView.Color;
+        var c = colorSpectrum.Color;
         try
         {
             blinkstick.SetColorAll(0, new byte[] { c.R, c.G, c.B });
@@ -60,7 +60,7 @@ public partial class MainWindow : Window
         byte b = byte.Parse(parts[2]);
 
         // reflect the preset in the picker + preview, then apply
-        colorView.Color = MakeColor(r, g, b);
+        colorSpectrum.Color = MakeColor(r, g, b);
         try
         {
             blinkstick.SetColorAll(0, new byte[] { r, g, b });
@@ -77,7 +77,7 @@ public partial class MainWindow : Window
         // Save into the loaded config so TurnOffOnExit is preserved and the
         // in-memory copy stays in sync with the file.
         var config = configWriter.loadedConfig;
-        var c = colorView.Color;
+        var c = colorSpectrum.Color;
         config.StartupColor = new Tuple<int, int, int>(c.R, c.G, c.B);
 
         try
@@ -160,7 +160,7 @@ public partial class MainWindow : Window
         }
 
         // Reflect the startup color in the picker so the preview matches.
-        colorView.Color = MakeColor((byte)loadedConfig.StartupColor.Item1, (byte)loadedConfig.StartupColor.Item2, (byte)loadedConfig.StartupColor.Item3);
+        colorSpectrum.Color = MakeColor((byte)loadedConfig.StartupColor.Item1, (byte)loadedConfig.StartupColor.Item2, (byte)loadedConfig.StartupColor.Item3);
 
         try
         {

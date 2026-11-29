@@ -15,24 +15,11 @@
 				<StackPanel Margin="16"
 							Spacing="12">
 
-					<!-- Live color preview card -->
-					<ColorView x:Name="colorView"
-
-							   IsColorSpectrumVisible="True"
-							   IsColorPaletteVisible="False"
-							   IsColorComponentsVisible="False"
-
-							   IsColorSpectrumSliderVisible="False"
-							   IsComponentSliderVisible="False"
-							   IsComponentTextInputVisible="False"
-
-							   IsColorModelVisible="False"
-							   IsColorPreviewVisible="False"
-							   IsAccentColorsVisible="False"
-
-							   IsAlphaVisible="False"
-							   IsHexInputVisible="False"
-							   />
+					<!-- Live color preview (spectrum only — no tab header) -->
+					<ColorSpectrum x:Name="colorSpectrum"
+								   Width="280"
+								   Height="280"
+								   HorizontalAlignment="Center" />
 
 
 					<!-- Apply current color. Background/foreground are painted
