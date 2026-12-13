@@ -6,6 +6,8 @@ public class Config
     public bool ?TurnOffOnExit { get; set; }
     // "Light" | "Dark" | "System"; null means "System" (follow the OS).
     public string ?Theme { get; set; }
+    // Animation mode: "Off" | "Sinewave" | "Droplet" | "Wave". null means "Off".
+    public string ?AnimMode { get; set; }
 }
 
 public class ConfigWriter

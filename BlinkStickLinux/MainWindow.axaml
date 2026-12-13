@@ -2,43 +2,65 @@
 		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 		x:Class="BlinkStickLinux.MainWindow"
 		Title="BlinkStick Control Panel"
-		Width="600"
-		Height="760"
-		MinWidth="560"
+		SizeToContent="WidthAndHeight"
+		MinWidth="600"
 		CanResize="False">
 
 	<DockPanel>
 
 		<!-- Content -->
-		<ScrollViewer>
-			<Border Background="{DynamicResource ViewBackgroundBrush}">
-				<StackPanel Margin="16"
+		<Border Background="{DynamicResource ViewBackgroundBrush}">
+			<Grid Margin="16"
+				  ColumnDefinitions="Auto,16,288">
+
+				<!-- Left: color picker (auto-applies on selection change) -->
+				<StackPanel Grid.Column="0"
+							Orientation="Vertical"
 							Spacing="12">
 
-					<!-- Live color preview (spectrum only — no tab header) -->
+					<!-- Live color preview (spectrum only — no tab header).
+					Selection changes auto-apply to the LEDs in code. -->
 					<ColorSpectrum x:Name="colorSpectrum"
 								   Width="280"
-								   Height="280"
-								   HorizontalAlignment="Center" />
+								   Height="280" />
 
+					<!-- Status line for save results -->
+					<TextBlock x:Name="statusText"
+							   FontSize="{DynamicResource FontSizeBody}"
+							   Foreground="{DynamicResource SecondaryTextBrush}"
+							   HorizontalAlignment="Center"
+							   TextWrapping="Wrap" />
 
-					<!-- Apply current color. Background/foreground are painted
-					with the current color in code (UpdatePreview). -->
-					<Button x:Name="setColorButton"
-							Content="Set Color"
-							Width="240"
-							Height="44"
-							FontSize="16"
-							FontWeight="SemiBold"
-							HorizontalAlignment="Center" />
+					<!-- Preferences -->
+					<Border Background="{DynamicResource CardBackgroundBrush}"
+							BorderBrush="{DynamicResource BorderSubtleBrush}"
+							BorderThickness="1"
+							CornerRadius="{DynamicResource CardCornerRadius}"
+							Padding="{DynamicResource CardPadding}">
+						<StackPanel Orientation="Horizontal"
+									HorizontalAlignment="Center"
+									Spacing="12">
+							<TextBlock Text="Turn off on exit"
+									   FontSize="{DynamicResource FontSizeBody}"
+									   VerticalAlignment="Center" />
+							<ToggleSwitch x:Name="turnOffSwitch"
+										  VerticalAlignment="Center" />
+						</StackPanel>
+					</Border>
+
+				</StackPanel>
+
+				<!-- Right: presets, animations -->
+				<StackPanel Grid.Column="2"
+							Orientation="Vertical"
+							Spacing="12">
 
 					<!-- Presets: Tag carries the RGB values, applied on click -->
 					<TextBlock  Text="Presets"
 							   	FontSize="{DynamicResource FontSizeHeading}"
 							   	FontWeight="{DynamicResource FontWeightSemiBold}" />
 
-					<WrapPanel Orientation="Horizontal"
-								HorizontalAlignment="Center">
+					<WrapPanel Orientation="Horizontal">
 						<Button Content="Red"
 								Classes="pill"
 								Width="132"
@@ -95,40 +117,54 @@
 								Click="Preset_Click" />
 					</WrapPanel>
 
-					<!-- Save config -->
-					<Button x:Name="saveConfigButton"
-							Content="Save Config"
-							Width="240"
-							Height="40"
-							HorizontalAlignment="Center" />
+					<!-- Animations: one button per mode; the selected one gets
+					a white outline (set in code). -->
+					<TextBlock  Text="Animations"
+							   	FontSize="{DynamicResource FontSizeHeading}"
+							   	FontWeight="{DynamicResource FontWeightSemiBold}" />
 
-					<!-- Status line for save results -->
-					<TextBlock x:Name="statusText"
-							   FontSize="{DynamicResource FontSizeBody}"
-							   Foreground="{DynamicResource SecondaryTextBrush}"
-							   HorizontalAlignment="Center"
-							   TextWrapping="Wrap" />
-
-					<!-- Preferences -->
-					<Border Background="{DynamicResource CardBackgroundBrush}"
-							BorderBrush="{DynamicResource BorderSubtleBrush}"
-							BorderThickness="1"
-							CornerRadius="{DynamicResource CardCornerRadius}"
-							Padding="{DynamicResource CardPadding}">
-						<StackPanel Orientation="Horizontal"
-									HorizontalAlignment="Center"
-									Spacing="12">
-							<TextBlock Text="Turn off on exit"
-									   FontSize="{DynamicResource FontSizeBody}"
-									   VerticalAlignment="Center" />
-							<ToggleSwitch x:Name="turnOffSwitch"
-										  VerticalAlignment="Center" />
-						</StackPanel>
-					</Border>
-
+					<WrapPanel Orientation="Horizontal">
+						<Button x:Name="offButton"
+								Content="Off"
+								Classes="pill"
+								Width="132"
+								Height="48"
+								Margin="6"
+								Background="#FF1A1A1A"
+								Foreground="#FFFFFFFF"
+								Click="Off_Click" />
+						<Button x:Name="sinewaveButton"
+								Content="Sinewave"
+								Classes="pill"
+								Width="132"
+								Height="48"
+								Margin="6"
+								Background="#FF1A1A1A"
+								Foreground="#FFFFFFFF"
+								Click="Sinewave_Click" />
+						<Button x:Name="dropletButton"
+								Content="Droplet"
+								Classes="pill"
+								Width="132"
+								Height="48"
+								Margin="6"
+								Background="#FF1A1A1A"
+								Foreground="#FFFFFFFF"
+								Click="Droplet_Click" />
+						<Button x:Name="waveButton"
+								Content="Wave"
+								Classes="pill"
+								Width="132"
+								Height="48"
+								Margin="6"
+								Background="#FF1A1A1A"
+								Foreground="#FFFFFFFF"
+								Click="Wave_Click" />
+					</WrapPanel>
 				</StackPanel>
-			</Border>
-		</ScrollViewer>
+
+			</Grid>
+		</Border>
 
 	</DockPanel>
 </Window>

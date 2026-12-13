@@ -1,9 +1,12 @@
 using System;
+using System.Threading;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Threading;
 using BlinkStickNETCore;
 
 namespace BlinkStickLinux;
@@ -12,6 +15,15 @@ public partial class MainWindow : Window
 {
     private readonly ConfigWriter configWriter;
     private readonly BlinkStickFlex blinkstick = new();
+    private AnimMode _animMode = AnimMode.Off;
+    private Thread? _animThread;
+    private volatile bool _animRunning;
+    private byte[]? _lastPattern;  // last pattern written, to skip redundant USB writes
+    private DateTime _animStart = DateTime.Now;
+    private double[] _intensity;   // shared per-LED intensity buffer (0..1)
+    private Color _currentColor;   // snapshot of the spectrum color for the loop
+    private bool _isApplyingConfig; // suppress auto-apply/save while restoring config
+    private readonly object _writeLock = new(); // serializes LED writes across threads
 
     public MainWindow() : this(null)
     {
@@ -22,29 +34,88 @@ public partial class MainWindow : Window
         configWriter = config ?? new ConfigWriter();
         InitializeComponent();
 
-        setColorButton.Click += SetColor_Click;
-        saveConfigButton.Click += SaveConfig_Click;
+        _intensity = new double[blinkstick.GetNumLeds()];
+        Array.Fill(_intensity, 1.0);
+
+        _currentColor = colorSpectrum.Color;
+        colorSpectrum.ColorChanged += (s, e) =>
+        {
+            if (_isApplyingConfig)
+            {
+                return;
+            }
+            _currentColor = e.NewColor;
+        };
+        // Only write color on-release
+        colorSpectrum.AddHandler(
+            InputElement.PointerReleasedEvent,
+            new EventHandler<PointerReleasedEventArgs>(Spectrum_PointerReleased),
+            RoutingStrategies.Bubble,
+            handledEventsToo: true);
 
         turnOffSwitch.IsChecked = configWriter.loadedConfig.TurnOffOnExit == true;
         turnOffSwitch.IsCheckedChanged += (s, e) => SaveTurnOff(turnOffSwitch.IsChecked == true);
 
         // Load config
         Console.WriteLine("Loading config");
+
         ApplyConfig();
+
+        // Restore the saved animation mode (defaults to Off).
+        var savedMode = configWriter.loadedConfig.AnimMode switch
+        {
+            "Sinewave" => AnimMode.Sinewave,
+            "Droplet" => AnimMode.Droplet,
+            "Wave" => AnimMode.Wave,
+            _ => AnimMode.Off,
+        };
+        SetAnimMode(savedMode, persist: false);
     }
 
-    private void SetColor_Click(object? sender, RoutedEventArgs e)
+
+    private void ApplyColor(Color c)
     {
-        var c = colorSpectrum.Color;
         try
         {
-            blinkstick.SetColorAll(0, new byte[] { c.R, c.G, c.B });
+            lock (_writeLock)
+            {
+                blinkstick.SetColorAll(0, [c.R, c.G, c.B]);
+            }
             SetStatus("Color applied.");
         }
         catch (Exception ex)
         {
             SetStatus($"Could not set color: {ex.Message}");
         }
+    }
+
+    private void SaveStartupColor(Color c)
+    {
+        var config = configWriter.loadedConfig;
+        if (config == null)
+        {
+            return;
+        }
+        config.StartupColor = new Tuple<int, int, int>(c.R, c.G, c.B);
+        try
+        {
+            configWriter.Save(config);
+        }
+        catch (Exception ex)
+        {
+            SetStatus($"Could not save config: {ex.Message}");
+        }
+    }
+
+    private void Spectrum_PointerReleased(object? sender, PointerReleasedEventArgs e)
+    {
+        if (_isApplyingConfig)
+        {
+            return;
+        }
+        var c = colorSpectrum.Color;
+        ApplyColor(c);
+        SaveStartupColor(c);
     }
 
     private void Preset_Click(object? sender, RoutedEventArgs e)
@@ -59,36 +130,12 @@ public partial class MainWindow : Window
         byte g = byte.Parse(parts[1]);
         byte b = byte.Parse(parts[2]);
 
-        // reflect the preset in the picker + preview, then apply
-        colorSpectrum.Color = MakeColor(r, g, b);
-        try
-        {
-            blinkstick.SetColorAll(0, new byte[] { r, g, b });
-            SetStatus("Color applied.");
-        }
-        catch (Exception ex)
-        {
-            SetStatus($"Could not set color: {ex.Message}");
-        }
-    }
-
-    private void SaveConfig_Click(object? sender, RoutedEventArgs e)
-    {
-        // Save into the loaded config so TurnOffOnExit is preserved and the
-        // in-memory copy stays in sync with the file.
-        var config = configWriter.loadedConfig;
-        var c = colorSpectrum.Color;
-        config.StartupColor = new Tuple<int, int, int>(c.R, c.G, c.B);
-
-        try
-        {
-            configWriter.Save(config);
-            SetStatus("Config saved.");
-        }
-        catch (Exception ex)
-        {
-            SetStatus($"Could not save config: {ex.Message}");
-        }
+        // Reflect the preset in the picker, then apply + persist it.
+        var c = MakeColor(r, g, b);
+        colorSpectrum.Color = c;
+        _currentColor = c; // keep the animation loop in sync
+        ApplyColor(c);
+        SaveStartupColor(c);
     }
 
     private static Color MakeColor(byte r, byte g, byte b) => Color.FromArgb(255, r, g, b);
@@ -126,14 +173,177 @@ public partial class MainWindow : Window
         statusText.Text = message;
     }
 
+    private void Off_Click(object? sender, RoutedEventArgs e) => SetAnimMode(AnimMode.Off, persist: true);
+    private void Sinewave_Click(object? sender, RoutedEventArgs e) => SetAnimMode(AnimMode.Sinewave, persist: true);
+    private void Droplet_Click(object? sender, RoutedEventArgs e) => SetAnimMode(AnimMode.Droplet, persist: true);
+    private void Wave_Click(object? sender, RoutedEventArgs e) => SetAnimMode(AnimMode.Wave, persist: true);
+
+    private static string AnimModeName(AnimMode mode) => mode switch
+    {
+        AnimMode.Sinewave => "Sinewave",
+        AnimMode.Droplet => "Droplet",
+        AnimMode.Wave => "Wave",
+        _ => "Off",
+    };
+
+    private void SetAnimMode(AnimMode mode, bool persist)
+    {
+        _animMode = mode;
+        UpdateAnimSelection();
+
+        // Off: stop the loop and light every LED at 100%.
+        if (mode == AnimMode.Off)
+        {
+            StopAnimThread();
+            RenderAnimFrame(0);
+            return;
+        }
+
+        // Any active mode: restart the clock (so the pattern starts fresh) and the loop.
+        _animStart = DateTime.Now;
+        StartAnimThread();
+
+        if (persist)
+        {
+            SaveAnimMode(mode);
+        }
+    }
+
+    // Start the animation loop on its own background thread so the HID writes
+    // and pattern math never block the UI thread.
+    private void StartAnimThread()
+    {
+        if (_animThread is not null)
+        {
+            return;
+        }
+
+        _animRunning = true;
+        _animThread = new Thread(AnimLoop)
+        {
+            IsBackground = true,
+            Name = "AnimationLoop",
+        };
+        _animThread.Start();
+    }
+
+    // Signal the loop to stop and wait for it to wind down.
+    private void StopAnimThread()
+    {
+        _animRunning = false;
+        var thread = _animThread;
+        _animThread = null;
+        thread?.Join(200);
+        _lastPattern = null;
+    }
+
+    // The background loop body: render a frame every ~28 ms until stopped.
+    private void AnimLoop()
+    {
+        var frameInterval = TimeSpan.FromMilliseconds(28);
+        var next = DateTime.Now;
+        while (_animRunning)
+        {
+            RenderAnimFrame((DateTime.Now - _animStart).TotalSeconds);
+            next += frameInterval;
+            // Sleep for the remainder of the frame (or a bit) so we don't spin.
+            var delay = next - DateTime.Now;
+            if (delay > TimeSpan.Zero)
+            {
+                Thread.Sleep(delay);
+            }
+            else if (!_animRunning)
+            {
+                break;
+            }
+            else
+            {
+                next = DateTime.Now; // fell behind; resync
+            }
+        }
+    }
+
+    // Compute the pattern from the current mode/time and write it to the LEDs.
+    // Runs on the animation thread (or the UI thread for the Off frame); reads
+    // only thread-safe state and serializes the HID writes.
+    private void RenderAnimFrame(double time)
+    {
+        var c = _currentColor;
+        var pattern = AnimationPatterns.Pattern(_animMode, time, blinkstick.GetNumLeds(), (c.R, c.G, c.B), _intensity);
+
+        // Skip the USB write if nothing changed.
+        if (Equals(pattern, _lastPattern))
+        {
+            return;
+        }
+        _lastPattern = pattern;
+
+        try
+        {
+            lock (_writeLock)
+            {
+                for (int i = 0; i < blinkstick.GetNumLeds(); i++)
+                {
+                    blinkstick.SetColor(0, i, new[] { pattern[i * 3], pattern[i * 3 + 1], pattern[i * 3 + 2] });
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // Surface on the UI thread; the loop itself keeps running.
+            Dispatcher.UIThread.Post(() => SetStatus($"Could not set color: {ex.Message}"));
+        }
+    }
+
+    // Highlight the selected mode's button with a white outline.
+    private void UpdateAnimSelection()
+    {
+        SetSelected(offButton, _animMode == AnimMode.Off);
+        SetSelected(sinewaveButton, _animMode == AnimMode.Sinewave);
+        SetSelected(dropletButton, _animMode == AnimMode.Droplet);
+        SetSelected(waveButton, _animMode == AnimMode.Wave);
+    }
+
+    private static void SetSelected(Button b, bool selected)
+    {
+        b.BorderBrush = selected ? Brushes.White : Brushes.Transparent;
+        b.BorderThickness = new Thickness(2);
+    }
+
+    private void SaveAnimMode(AnimMode mode)
+    {
+        var config = configWriter.loadedConfig;
+        if (config == null)
+        {
+            return;
+        }
+        config.AnimMode = AnimModeName(mode);
+        try
+        {
+            configWriter.Save(config);
+        }
+        catch (Exception ex)
+        {
+            SetStatus($"Could not save config: {ex.Message}");
+        }
+    }
+
     protected override void OnClosing(WindowClosingEventArgs e)
     {
         base.OnClosing(e);
-        if (configWriter.loadedConfig.TurnOffOnExit == true)
+        bool animWasActive = _animMode != AnimMode.Off;
+        StopAnimThread();
+
+        // Turn off the LEDs on exit if requested, or if an animation was active
+        // (so a frozen pattern doesn't linger after the app closes).
+        if (configWriter.loadedConfig.TurnOffOnExit == true || animWasActive)
         {
             try
             {
-                blinkstick.SetColorAll(0, new byte[] { 0, 0, 0 });
+                lock (_writeLock)
+                {
+                    blinkstick.SetColorAll(0, new byte[] { 0, 0, 0 });
+                }
             }
             catch
             {
@@ -159,16 +369,20 @@ public partial class MainWindow : Window
             return;
         }
 
-        // Reflect the startup color in the picker so the preview matches.
-        colorSpectrum.Color = MakeColor((byte)loadedConfig.StartupColor.Item1, (byte)loadedConfig.StartupColor.Item2, (byte)loadedConfig.StartupColor.Item3);
-
+        // Reflect the startup color in the picker so the preview matches. The
+        // guard suppresses the auto-apply/save handler while we do this, so
+        // restoring the config doesn't trigger a disk write.
+        var startup = MakeColor((byte)loadedConfig.StartupColor.Item1, (byte)loadedConfig.StartupColor.Item2, (byte)loadedConfig.StartupColor.Item3);
+        _isApplyingConfig = true;
         try
         {
-            blinkstick.SetColorAll(0, new byte[] { (byte)loadedConfig.StartupColor.Item1, (byte)loadedConfig.StartupColor.Item2, (byte)loadedConfig.StartupColor.Item3 });
+            colorSpectrum.Color = startup;
+            _currentColor = startup; // keep the animation loop in sync
+            ApplyColor(startup);
         }
-        catch (Exception ex)
+        finally
         {
-            SetStatus($"Could not set startup color: {ex.Message}");
+            _isApplyingConfig = false;
         }
     }
 }

@@ -8,8 +8,6 @@ namespace BlinkStickLinux;
 
 public class App : Application
 {
-    // Single config instance shared by the app (for the theme) and the main
-    // window (for color/toggle settings).
     public static ConfigWriter Config { get; } = new();
 
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
@@ -36,11 +34,6 @@ public class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
-    /// <summary>
-    /// Sets the app-wide light/dark theme variant. "Light"/"Dark" force that
-    /// variant; anything else (including null) falls back to "System" so the
-    /// app follows the OS preference.
-    /// </summary>
     public void ApplyTheme(string? theme)
     {
         RequestedThemeVariant = theme?.ToLowerInvariant() switch
