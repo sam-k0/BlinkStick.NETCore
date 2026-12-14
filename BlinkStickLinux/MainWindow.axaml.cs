@@ -331,12 +331,16 @@ public partial class MainWindow : Window
     protected override void OnClosing(WindowClosingEventArgs e)
     {
         base.OnClosing(e);
-        bool animWasActive = _animMode != AnimMode.Off;
+        if(_animMode != AnimMode.Off) // if anim was on, just set to full
+        {
+            _animMode = AnimMode.Off;
+            SetAnimMode(_animMode, false);
+        }
+
         StopAnimThread();
 
-        // Turn off the LEDs on exit if requested, or if an animation was active
-        // (so a frozen pattern doesn't linger after the app closes).
-        if (configWriter.loadedConfig.TurnOffOnExit == true || animWasActive)
+        // Turn off the LEDs on exit if requested
+        if (configWriter.loadedConfig.TurnOffOnExit == true)
         {
             try
             {
@@ -350,7 +354,8 @@ public partial class MainWindow : Window
                 // Best-effort on exit; don't block shutdown.
             }
         }
-
+        
+ 
         blinkstick.Shutdown();
     }
 
