@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
@@ -9,6 +10,8 @@ namespace BlinkStickLinux;
 public class App : Application
 {
     public static ConfigWriter Config { get; } = new();
+
+    private MainWindow? mainWindow;
 
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
@@ -29,9 +32,30 @@ public class App : Application
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new MainWindow(Config);
+            mainWindow = new MainWindow(Config);
+            desktop.MainWindow = mainWindow;
         }
         base.OnFrameworkInitializationCompleted();
+    }
+
+    // Restore the window from the tray (left-click, where the DE supports it).
+    private void TrayIcon_Clicked(object? sender, EventArgs e) => ShowMainWindow();
+
+    // Tray menu: "Show"
+    private void TrayShow_OnClick(object? sender, EventArgs e) => ShowMainWindow();
+
+    // Tray menu: "Exit"
+    private void TrayExit_OnClick(object? sender, EventArgs e) => mainWindow?.Close();
+
+    private void ShowMainWindow()
+    {
+        if (mainWindow is null)
+        {
+            return;
+        }
+        mainWindow.Show();
+        mainWindow.WindowState = WindowState.Normal;
+        mainWindow.Activate();
     }
 
     public void ApplyTheme(string? theme)

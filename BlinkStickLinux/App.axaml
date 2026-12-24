@@ -34,4 +34,24 @@
             <Setter Property="Background" Value="{DynamicResource WindowBackgroundBrush}" />
         </Style>
     </Application.Styles>
+
+    <!-- Tray icon: the window minimizes into the tray (see MainWindow's
+         HandleWindowStateChanged). The right-click native menu offers
+         Show/Exit; left-click restores the window where the desktop
+         environment raises TrayIcon.Clicked. -->
+    <TrayIcon.Icons>
+        <TrayIcons>
+            <TrayIcon Icon="avares://BlinkStickLinux/icon.ico"
+                      ToolTipText="BlinkStick"
+                      Clicked="TrayIcon_Clicked">
+                <TrayIcon.Menu>
+                    <NativeMenu>
+                        <NativeMenuItem Header="Show" Click="TrayShow_OnClick" />
+                        <NativeMenuItemSeparator />
+                        <NativeMenuItem Header="Exit" Click="TrayExit_OnClick" />
+                    </NativeMenu>
+                </TrayIcon.Menu>
+            </TrayIcon>
+        </TrayIcons>
+    </TrayIcon.Icons>
 </Application>

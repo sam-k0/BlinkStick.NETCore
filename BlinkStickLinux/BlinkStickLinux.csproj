@@ -9,6 +9,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <AvaloniaResource Include="icon.ico" />
+    <AvaloniaResource Include="icon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.3.23" />
     <PackageReference Include="Avalonia.Controls.ColorPicker" Version="11.3.23" />
     <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />

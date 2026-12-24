@@ -56,6 +56,29 @@ public partial class MainWindow : Window
         turnOffSwitch.IsChecked = configWriter.loadedConfig.TurnOffOnExit == true;
         turnOffSwitch.IsCheckedChanged += (s, e) => SaveTurnOff(turnOffSwitch.IsChecked == true);
 
+        // Restoring goes through App's tray handlers, which set the state
+        // back to Normal and re-show the window.
+        PropertyChanged += (s, e) =>
+        {
+            if (e.Property != WindowStateProperty)
+            {
+                return;
+            }
+            if (e.NewValue is WindowState state)
+            {
+                if (state == WindowState.Minimized)
+                {
+                    ShowInTaskbar = false;
+                    Hide();
+                }
+                else if (state == WindowState.Normal)
+                {
+                    ShowInTaskbar = true;
+                    Activate();
+                }
+            }
+        };
+
         // Load config
         Console.WriteLine("Loading config");
 
@@ -188,10 +211,15 @@ public partial class MainWindow : Window
 
     private void SetAnimMode(AnimMode mode, bool persist)
     {
+        if (_animMode == mode && !persist)
+            return;
+
         _animMode = mode;
         UpdateAnimSelection();
 
-        // Off: stop the loop and light every LED at 100%.
+        if (persist)
+            SaveAnimMode(mode);
+
         if (mode == AnimMode.Off)
         {
             StopAnimThread();
@@ -199,14 +227,9 @@ public partial class MainWindow : Window
             return;
         }
 
-        // Any active mode: restart the clock (so the pattern starts fresh) and the loop.
+        // Set the clock *before* starting the thread to avoid a race
         _animStart = DateTime.Now;
         StartAnimThread();
-
-        if (persist)
-        {
-            SaveAnimMode(mode);
-        }
     }
 
     // Start the animation loop on its own background thread so the HID writes
